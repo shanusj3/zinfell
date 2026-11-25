@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus } from "lucide-react";
+import SectionEyebrow from "./SectionEyebrow";
 
 export interface FaqItem {
   question: string;
@@ -36,9 +37,9 @@ export default function ServiceFaqSection({
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-start">
           {/* Left Column: Sticky Heading */}
           <div className="lg:col-span-5 lg:sticky lg:top-28 self-start pt-1">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500 mb-3">
+            <SectionEyebrow align="start">
               {eyebrow}
-            </p>
+            </SectionEyebrow>
             <h2
               id="faq-heading"
               className="text-3xl font-normal leading-[1.18] tracking-tight text-black sm:text-4xl lg:text-[2.75rem] whitespace-pre-line"

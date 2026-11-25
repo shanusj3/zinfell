@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import FinalCta from "@/app/components/FinalCta";
 import ServiceFaqSection from "@/app/components/ServiceFaqSection";
-import { 
-  Search, 
-  TrendingUp, 
-  FileCode, 
-  Target, 
-  MapPin, 
-  BarChart, 
-  Globe, 
-  Check, 
+import {
+  Search,
+  TrendingUp,
+  FileCode,
+  Target,
+  MapPin,
+  BarChart,
+  Globe,
+  Check,
   Zap,
   CheckCircle2
 } from "lucide-react";
@@ -33,7 +33,7 @@ const FAQS = [
       "Technical SEO focuses on how search engine bots crawl, render, and index your website. Without fast server response times, valid canonical tags, XML sitemaps, and mobile responsiveness, even great content won't rank.",
   },
   {
-    question: "Do you help with local SEO in regional markets like India and the UAE?",
+    question: "Do you help with local SEO in regional and international markets?",
     answer:
       "Yes. We optimize Google Business Profiles, localized landing page URL structures, local schema markup, and geo-relevance signals for companies targeting specific regional markets.",
   },

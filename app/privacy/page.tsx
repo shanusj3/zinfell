@@ -264,7 +264,7 @@ export default function PrivacyPolicyPage() {
                       support@zinfell.com
                     </a>
                   </p>
-                  <p><strong className="text-black">Regions of Operation:</strong> India, UAE, and International</p>
+                  <p><strong className="text-black">Regions of Operation:</strong> Worldwide</p>
                 </div>
               </section>
             </div>

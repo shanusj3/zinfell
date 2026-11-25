@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { homeContent } from "@/data/siteContent";
 
 /* Pre-compute concentric wavy contour rings matching ElevenLabs audio-topographic aesthetic */
 const WAVY_RINGS: string[] = (() => {
@@ -35,19 +36,19 @@ export type FinalCtaProps = {
   description?: string;
   buttonText?: string;
   buttonHref?: string;
+  whatsappText?: string;
+  whatsappHref?: string;
   id?: string;
   border?: boolean;
 };
 
 export default function FinalCta({
-  title = (
-    <>
-      Have an idea?<br className="hidden sm:inline" /> Let&apos;s turn it into reality.
-    </>
-  ),
-  description,
-  buttonText = "Start a project",
+  title = "Ready to align AI with your business strengths and growth ambitions?",
+  description = "Start with a focused 15-minute conversation with our engineering team. We'll explore your workflows and map out a clear, practical path to deployment.",
+  buttonText = "Start a Conversation",
   buttonHref = "/contact",
+  whatsappText,
+  whatsappHref,
   id = "contact",
   border = false,
 }: FinalCtaProps = {}) {
@@ -94,7 +95,7 @@ export default function FinalCta({
         <rect width="100%" height="100%" filter="url(#final-cta-grain)" />
       </svg>
 
-      {/* 3. Mathematical SVG Wavy Contour Rings & Crosshair Grid - Masked out in center behind text */}
+      {/* 3. Mathematical SVG Wavy Contour Rings & Crosshair Grid */}
       <div
         className="absolute inset-0 h-full w-full pointer-events-none select-none"
         style={{
@@ -130,12 +131,12 @@ export default function FinalCta({
         </svg>
       </div>
 
-      {/* 4. Minimal Centered Content - Heading and Button Only (Clear of SVG background shapes) */}
-      <div className="relative z-10 mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
+      {/* 4. Minimal Centered Content */}
+      <div className="relative z-10 mx-auto w-full max-w-[1280px] px-6 sm:px-10 lg:px-14 xl:px-16 text-center flex flex-col items-center">
         {/* Main Headline */}
         <h2
           id="cta-heading"
-          className="max-w-2xl text-3xl font-normal leading-[1.18] tracking-tight text-white sm:text-4xl lg:text-[2.75rem] drop-shadow-sm"
+          className="max-w-3xl text-3xl font-normal leading-[1.18] tracking-tight text-white sm:text-4xl lg:text-[2.75rem] drop-shadow-sm"
         >
           {title}
         </h2>
@@ -146,16 +147,40 @@ export default function FinalCta({
           </p>
         )}
 
-        {/* Single Clean Action Button without arrow */}
-        <div className="mt-8 sm:mt-9">
+        {/* Action Buttons: Primary Audit + Direct WhatsApp */}
+        <div className="mt-8 sm:mt-9 flex flex-wrap items-center justify-center gap-3.5">
           <Link
             id="final-cta-start-project"
             href={buttonHref}
-            className="btn-white inline-flex items-center justify-center rounded-full bg-white px-6 sm:px-7 py-3 sm:py-3.5 text-[15px] sm:text-base font-medium text-black transition-all hover:bg-slate-100 hover:shadow-lg hover:-translate-y-0.5 shadow-md"
+            className="btn-white inline-flex items-center justify-center rounded-full bg-white px-6 sm:px-7 py-3 sm:py-3.5 text-[15px] sm:text-base font-medium text-black shadow-md"
             style={{ color: "#000000" }}
           >
             <span style={{ color: "#000000", WebkitTextFillColor: "#000000" }}>{buttonText}</span>
           </Link>
+
+          {whatsappHref && (
+            <a
+              id="final-cta-whatsapp"
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 backdrop-blur-md px-6 sm:px-7 py-3 sm:py-3.5 text-[15px] sm:text-base font-medium text-white transition-all hover:bg-white/20 hover:-translate-y-0.5"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-4.5 w-4.5 text-[#25D366]"
+                aria-hidden="true"
+              >
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+              <span>{whatsappText}</span>
+            </a>
+          )}
         </div>
       </div>
     </section>

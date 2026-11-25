@@ -1,445 +1,296 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ExternalLink } from "lucide-react";
+import Image from "next/image";
+import { aboutContent } from "@/data/siteContent";
+import FinalCta from "@/app/components/FinalCta";
+import SectionEyebrow from "@/app/components/SectionEyebrow";
 
 export const metadata: Metadata = {
-  title: "About Zinfell | Digital Solutions & Software Development",
-  description:
-    "Learn about Zinfell, a digital solutions company focused on software development, AI, automation, digital experiences, and software products.",
+  title: aboutContent.metadata.title,
+  description: aboutContent.metadata.description,
 };
 
-const BELIEFS = [
-  {
-    number: "01",
-    title: "Understand before building",
-    description:
-      "The right solution begins with understanding the people, processes, and problems involved. We never write code before the business objective is crystal clear.",
-  },
-  {
-    number: "02",
-    title: "Useful over complicated",
-    description:
-      "Technology should make work easier, not introduce unnecessary complexity. We choose architectures that solve problems efficiently without architectural bloat.",
-  },
-  {
-    number: "03",
-    title: "Quality in the details",
-    description:
-      "Performance, usability, maintainability, and reliability matter throughout the product lifecycle. From millisecond load times to crisp type, every pixel counts.",
-  },
-  {
-    number: "04",
-    title: "Think beyond launch",
-    description:
-      "Good software evolves with its users, business requirements, and market opportunities. We build scalable codebases designed for continuous evolution.",
-  },
-];
-
-const CAPABILITIES = [
-  {
-    id: "software-web",
-    title: "Software & Web Applications",
-    desc: "Modern responsive web applications, enterprise platforms, and high-performance frontend interfaces.",
-  },
-  {
-    id: "mobile-apps",
-    title: "Mobile App Development",
-    desc: "Intuitive iOS and Android applications built for high performance, smooth animations, and offline scale.",
-  },
-  {
-    id: "ai-apps",
-    title: "AI-Powered Applications",
-    desc: "Custom intelligent assistants, retrieval-augmented generation (RAG), and domain-specific LLM workflows.",
-  },
-  {
-    id: "automation",
-    title: "Business Process Automation",
-    desc: "Connecting disparate systems, CRM pipelines, document extraction, and WhatsApp automated workflows.",
-  },
-  {
-    id: "ui-ux",
-    title: "UI/UX & Product Design",
-    desc: "User research, information architecture, wireframing, high-fidelity prototypes, and cohesive design systems.",
-  },
-  {
-    id: "cloud-devops",
-    title: "Cloud Infrastructure & DevOps",
-    desc: "Serverless deployments, Docker containers, multi-region CI/CD pipelines, and cost-efficient cloud setups.",
-  },
-  {
-    id: "seo-marketing",
-    title: "SEO & Digital Marketing",
-    desc: "Technical SEO audits, core web vitals optimization, search intent alignment, and conversion architecture.",
-  },
-  {
-    id: "saas-engineering",
-    title: "SaaS Product Engineering",
-    desc: "Multi-tenant database architectures, subscription billing, RBAC permissions, and administrative tooling.",
-  },
-];
-
-function CapabilityIcon({ id }: { id: string }) {
-  switch (id) {
-    case "software-web":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 text-black">
-          {/* Browser Window Frame */}
-          <rect x="2.5" y="3.5" width="19" height="17" rx="2.5" />
-          <line x1="2.5" y1="8" x2="21.5" y2="8" />
-          <circle cx="5.5" cy="5.75" r="0.6" fill="currentColor" stroke="none" />
-          <circle cx="8" cy="5.75" r="0.6" fill="currentColor" stroke="none" />
-          <circle cx="10.5" cy="5.75" r="0.6" fill="currentColor" stroke="none" />
-          {/* Code Angle Brackets & Slash */}
-          <path d="M7.5 11.5L5.5 13.5L7.5 15.5" />
-          <path d="M12.5 11.5L14.5 13.5L12.5 15.5" />
-          <line x1="10.5" y1="11.5" x2="9.5" y2="15.5" />
-          {/* UI Layout Blocks */}
-          <line x1="17" y1="12" x2="19.5" y2="12" />
-          <line x1="17" y1="15" x2="19.5" y2="15" />
-        </svg>
-      );
-
-    case "mobile-apps":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 text-black">
-          {/* Mobile Smartphone Frame */}
-          <rect x="5.5" y="2.5" width="13" height="19" rx="3" />
-          {/* Dynamic Island */}
-          <rect x="9.5" y="4.5" width="5" height="1.5" rx="0.75" fill="currentColor" stroke="none" />
-          {/* Mobile App Card UI */}
-          <rect x="8" y="8" width="8" height="5" rx="1.5" />
-          <line x1="8" y1="15" x2="14" y2="15" />
-          <line x1="8" y1="17" x2="11.5" y2="17" />
-          {/* Gesture Home Bar */}
-          <line x1="9.5" y1="19.5" x2="14.5" y2="19.5" strokeWidth="1.6" />
-        </svg>
-      );
-
-    case "ai-apps":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 text-black">
-          {/* Neural Processor Core */}
-          <rect x="6" y="6" width="12" height="12" rx="2.5" />
-          {/* Intelligence Spark */}
-          <path d="M12 9C12 10.8 11.2 11.5 9.5 12C11.2 12.5 12 13.2 12 15C12 13.2 12.8 12.5 14.5 12C12.8 11.5 12 10.8 12 9Z" fill="currentColor" stroke="none" />
-          {/* Silicon Chip Pins */}
-          <line x1="9" y1="2" x2="9" y2="6" />
-          <line x1="15" y1="2" x2="15" y2="6" />
-          <line x1="9" y1="18" x2="9" y2="22" />
-          <line x1="15" y1="18" x2="15" y2="22" />
-          <line x1="2" y1="9" x2="6" y2="9" />
-          <line x1="2" y1="15" x2="6" y2="15" />
-          <line x1="18" y1="9" x2="22" y2="9" />
-          <line x1="18" y1="15" x2="22" y2="15" />
-        </svg>
-      );
-
-    case "automation":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 text-black">
-          {/* Trigger Node */}
-          <circle cx="5" cy="6" r="2.5" />
-          {/* Action Destination Node */}
-          <rect x="14" y="3.5" width="6.5" height="5" rx="1.5" />
-          <path d="M7.5 6H14" />
-          {/* Automated Loop / Routing */}
-          <path d="M17.25 8.5v3.5a2 2 0 0 1-2 2H8.75a2 2 0 0 0-2 2v2" />
-          {/* Bottom Execution Node */}
-          <rect x="14" y="15.5" width="6.5" height="5" rx="1.5" />
-          <circle cx="6.75" cy="18" r="2" />
-          <path d="M8.75 18H14" />
-          {/* Directional Flow Arrow */}
-          <path d="M11 5l2 1-2 1" />
-        </svg>
-      );
-
-    case "ui-ux":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 text-black">
-          {/* Precision Pen Nib */}
-          <path d="M12 2.5L16 9.5L12 11.5L8 9.5L12 2.5Z" />
-          <line x1="12" y1="7" x2="12" y2="11.5" />
-          <circle cx="12" cy="7" r="0.75" fill="currentColor" stroke="none" />
-          {/* Sculpted Bezier Curve */}
-          <path d="M4 19.5C7.5 15 16.5 15 20 19.5" />
-          {/* Tangent Anchor Handles */}
-          <line x1="6.5" y1="17.5" x2="17.5" y2="17.5" strokeDasharray="1.5 1.5" />
-          <rect x="5.5" y="16.5" width="2" height="2" rx="0.3" />
-          <rect x="16.5" y="16.5" width="2" height="2" rx="0.3" />
-          <circle cx="12" cy="17.5" r="1" fill="currentColor" stroke="none" />
-        </svg>
-      );
-
-    case "cloud-devops":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 text-black">
-          {/* Cloud Infrastructure Perimeter */}
-          <path d="M17.5 19H6.5a4.5 4.5 0 0 1-.9-8.9 5.5 5.5 0 0 1 10.6-2.1A4.5 4.5 0 0 1 17.5 19z" />
-          {/* Server Telemetry Racks */}
-          <line x1="9" y1="13" x2="15" y2="13" />
-          <line x1="9" y1="16" x2="14" y2="16" />
-          <circle cx="7.5" cy="13" r="0.6" fill="currentColor" stroke="none" />
-          <circle cx="7.5" cy="16" r="0.6" fill="currentColor" stroke="none" />
-          {/* CI/CD Deploy Vector */}
-          <path d="M12 7.5V3.5M10 5.5l2-2 2 2" />
-        </svg>
-      );
-
-    case "seo-marketing":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 text-black">
-          {/* Search Lens Ring */}
-          <circle cx="10" cy="10" r="7" />
-          <line x1="15" y1="15" x2="21" y2="21" strokeWidth="2" />
-          {/* Ascending Organic Growth Analytics Bars */}
-          <line x1="6.5" y1="12" x2="6.5" y2="10" />
-          <line x1="9" y1="12" x2="9" y2="8" />
-          <line x1="11.5" y1="12" x2="11.5" y2="6.5" />
-          {/* Trendline Vector */}
-          <path d="M6 10l3-2.5 2.5 1.5 2.5-3" />
-          <path d="M12.5 6H14v1.5" />
-        </svg>
-      );
-
-    case "saas-engineering":
-      return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 text-black">
-          {/* Multi-Tenant SaaS Platform Layers */}
-          <path d="M12 2.5l8.5 4.25-8.5 4.25-8.5-4.25L12 2.5z" />
-          <path d="M3.5 11l8.5 4.25 8.5-4.25" />
-          <path d="M3.5 15.25l8.5 4.25 8.5-4.25" />
-          <line x1="12" y1="6.75" x2="12" y2="19.5" strokeDasharray="1.5 1.5" />
-          <circle cx="12" cy="6.75" r="1" fill="currentColor" stroke="none" />
-        </svg>
-      );
-
-    default:
-      return null;
-  }
+function SparkleIcon() {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 20 20"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="shrink-0 mt-0.5"
+      aria-hidden="true"
+    >
+      <path
+        d="M10 0C10.7 5.3 14.7 9.3 20 10C14.7 10.7 10.7 14.7 10 20C9.3 14.7 5.3 10.7 0 10C5.3 9.3 9.3 5.3 10 0Z"
+        fill="url(#sparkleGrad)"
+      />
+      <defs>
+        <linearGradient id="sparkleGrad" x1="0" y1="0" x2="20" y2="20" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#60A5FA" />
+          <stop offset="1" stopColor="#2563EB" />
+        </linearGradient>
+      </defs>
+    </svg>
+  );
 }
 
 export default function AboutPage() {
+  const principleStyles = [
+    {
+      bg: "radial-gradient(circle at 50% 50%, #FFFFFF 0%, #EDE9FE 60%, #DDD6FE 100%)",
+      icon: (
+        <svg width="34" height="34" viewBox="0 0 103 100" fill="none" className="drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)]">
+          <path
+            d="M100.957 36.3399C97.8571 26.6865 91.6985 20.0332 77.9358 24.4532C74.7345 25.4812 71.4051 27.0225 68.2171 28.8972C69.0265 25.2879 69.4771 21.6479 69.4771 18.2852C69.4771 3.83054 61.2585 -0.00012207 51.1198 -0.00012207C40.9811 -0.00012207 32.7625 3.83054 32.7625 18.2852C32.7625 21.4532 33.1585 24.8705 33.8825 28.2732C30.8931 26.4919 27.7851 25.0172 24.7851 23.9972C11.1011 19.3425 4.82913 25.8905 1.5638 35.4879C-1.7002 45.0865 -0.721542 54.1012 12.9625 58.7559C16.1465 59.8385 19.7385 60.5852 23.4158 60.9799C20.6145 63.3945 18.0825 66.0505 16.0785 68.7505C7.46246 80.3559 11.7785 88.3305 19.9185 94.3732C28.0598 100.416 36.9411 102.24 45.5571 90.6345C47.5611 87.9345 49.3705 84.7425 50.8718 81.3612C52.3131 84.7679 54.0678 87.9892 56.0251 90.7239C64.4411 102.476 73.3531 100.804 81.5958 94.9012C89.8385 88.9985 94.2905 81.0999 85.8745 69.3479C83.9171 66.6145 81.4318 63.9159 78.6718 61.4532C82.3545 61.1212 85.9598 60.4359 89.1611 59.4079C102.924 54.9892 104.057 45.9932 100.957 36.3399Z"
+            fill="#C7D2FE"
+            fillOpacity="0.45"
+            stroke="#6366F1"
+            strokeOpacity="0.75"
+            strokeWidth="2.5"
+          />
+        </svg>
+      ),
+    },
+    {
+      bg: "radial-gradient(circle at 50% 50%, #FFFFFF 0%, #FFE4E6 60%, #FECDD3 100%)",
+      icon: (
+        <svg width="34" height="34" viewBox="0 0 93 106" fill="none" className="drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)]">
+          <path
+            d="M71.8689 52.6381C83.4636 44.9554 95.0249 32.0127 91.7383 26.3194C88.4516 20.6274 71.4623 24.1674 59.0116 30.3674C58.1543 16.4847 52.7263 0.000724792 46.1529 0.000724792C39.5796 0.000724792 34.1516 16.4847 33.2956 30.3674C20.8449 24.1674 3.85426 20.6274 0.567597 26.3194C-2.71907 32.0127 8.84226 44.9554 20.4369 52.6381C8.84226 60.3207 -2.71907 73.2647 0.567597 78.9567C3.85426 84.6501 20.8449 81.1087 33.2956 74.9087C34.1516 88.7914 39.5796 105.275 46.1529 105.275C52.7263 105.275 58.1543 88.7914 59.0116 74.9087C71.4623 81.1087 88.4516 84.6501 91.7383 78.9567C95.0249 73.2647 83.4636 60.3207 71.8689 52.6381Z"
+            fill="#FDA4AF"
+            fillOpacity="0.45"
+            stroke="#F43F5E"
+            strokeOpacity="0.75"
+            strokeWidth="2.5"
+          />
+        </svg>
+      ),
+    },
+    {
+      bg: "radial-gradient(circle at 50% 50%, #FFFFFF 0%, #DCFCE7 60%, #BBF7D0 100%)",
+      icon: (
+        <svg width="34" height="34" viewBox="0 0 116 112" fill="none" className="drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)]">
+          <path
+            d="M57.557 5.07327C67.7157 -4.92406 84.9237 0.666603 87.2677 14.7266C101.362 12.6106 111.997 27.2479 105.629 39.9999C118.276 46.5719 118.276 64.6653 105.629 71.2386C111.997 83.9906 101.362 98.6279 87.2677 96.5119C84.9237 110.571 67.7157 116.161 57.557 106.165C47.397 116.161 30.1903 110.571 27.8463 96.5119C13.7517 98.6279 3.117 83.9906 9.485 71.2386C-3.16167 64.6653 -3.16167 46.5719 9.485 39.9999C3.117 27.2479 13.7517 12.6106 27.8463 14.7266C30.1903 0.666603 47.397 -4.92406 57.557 5.07327Z"
+            fill="#86EFAC"
+            fillOpacity="0.45"
+            stroke="#10B981"
+            strokeOpacity="0.75"
+            strokeWidth="3"
+          />
+        </svg>
+      ),
+    },
+    {
+      bg: "radial-gradient(circle at 50% 50%, #FFFFFF 0%, #FEF3C7 60%, #FDE68A 100%)",
+      icon: (
+        <svg width="34" height="34" viewBox="0 0 86 86" fill="none" className="drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)]">
+          <path
+            d="M85.432 34.9903C84.3 28.6943 81.8133 22.8717 78.2787 17.833C67.1573 27.2957 54.4573 35.8237 52.0133 33.3797C49.5707 30.937 58.092 18.245 67.5507 7.12633C62.4907 3.59299 56.6467 1.11433 50.328 -0.000343323C49.16 14.585 46.204 29.665 42.74 29.665C39.276 29.665 36.32 14.585 35.152 -0.000343323C28.8093 1.11832 22.944 3.61166 17.872 7.16766C27.3893 18.3263 36.012 31.1397 33.556 33.5957C31.1013 36.0503 18.2973 27.433 7.13999 17.9197C3.58666 23.013 1.10133 28.901 0 35.2663C14.64 36.4237 29.8413 39.3903 29.8413 42.8677C29.8413 46.3423 14.6773 49.305 0.0533345 50.4663C1.2 56.8197 3.72667 62.6903 7.31733 67.7597C18.4827 58.233 31.3147 49.5943 33.772 52.0517C36.2253 54.505 27.624 67.2903 18.12 78.441C23.216 81.9597 29.0987 84.4103 35.4533 85.4863C36.6173 70.8837 39.5773 55.7663 43.0453 55.7663C46.5053 55.7663 49.4573 70.809 50.628 85.3783C56.936 84.2197 62.7627 81.6983 67.7987 78.129C58.328 67.001 49.7827 54.2823 52.2293 51.837C54.6707 49.3957 67.3427 57.901 78.4547 67.3503C81.9533 62.2877 84.3973 56.4477 85.4853 50.141C70.9387 48.9663 55.944 46.017 55.944 42.5637C55.944 39.113 70.9013 36.1677 85.432 34.9903Z"
+            fill="#FDE68A"
+            fillOpacity="0.5"
+            stroke="#F59E0B"
+            strokeOpacity="0.75"
+            strokeWidth="2.5"
+          />
+        </svg>
+      ),
+    },
+  ];
+
   return (
     <div className="relative min-h-screen bg-[#FDFCFC] text-black">
-      {/* 1. HERO SECTION (Matching Home Page Hero Layout) */}
+      {/* 1. HERO SECTION */}
       <section
         id="hero"
-        aria-labelledby="hero-heading"
-        className="relative isolate flex min-h-[68vh] sm:min-h-[70vh] lg:min-h-[72vh] flex-col justify-center overflow-hidden bg-[#FDFCFC] text-black pt-32 pb-16 sm:pt-36 sm:pb-20 lg:pt-40 lg:pb-24"
+        aria-labelledby="about-hero-heading"
+        className="relative isolate flex flex-col items-center justify-center overflow-hidden bg-[#FDFCFC] text-black pt-32 pb-20 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28"
       >
-        <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          {/* Heading and Description aligned to the bottom */}
-          <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12 lg:gap-12">
-            {/* Left Column: Heading */}
-            <div className="lg:col-span-7">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500 mb-3">
-                ABOUT ZINFELL
-              </p>
-              <h1
-                id="hero-heading"
-                className="text-3xl font-normal leading-[1.18] tracking-tight text-black sm:text-4xl lg:text-[2.75rem]"
-              >
-                Technology should solve problems, not create them.
-              </h1>
-            </div>
+        <div className="relative z-10 mx-auto w-full max-w-[1280px] px-6 sm:px-10 lg:px-14 xl:px-16 flex flex-col items-center text-center">
+          <SectionEyebrow>
+            {aboutContent.hero.badge}
+          </SectionEyebrow>
 
-            {/* Right Column: Description aligned to bottom baseline */}
-            <div className="lg:col-span-5">
-              <p
-                id="hero-description"
-                className="max-w-lg text-[14px] leading-[1.6] text-slate-600 sm:text-[14.5px] lg:text-[15.5px]"
-              >
-                Zinfell helps businesses transform ideas, challenges, and opportunities into practical digital solutions. We bring software development, design, AI, automation, and digital growth together to create technology that serves a real purpose.
-              </p>
-            </div>
-          </div>
+          <h1
+            id="about-hero-heading"
+            className="max-w-3xl text-2xl font-normal leading-[1.2] tracking-tight text-[#1f1f1f] sm:text-3xl md:text-4xl lg:text-[2.65rem] xl:text-[2.85rem]"
+            style={{ color: "#1f1f1f" }}
+          >
+            {aboutContent.hero.headline}
+          </h1>
 
-          {/* Action Buttons directly below */}
-          <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-3.5">
+          <p
+            id="about-hero-description"
+            className="mt-6 max-w-2xl text-[15px] sm:text-[16px] lg:text-[17px] leading-[1.65] text-[#3d3d3d] font-normal"
+            style={{ color: "#3d3d3d" }}
+          >
+            {aboutContent.hero.subheadline}
+          </p>
+
+          <div className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-3.5">
             <Link
-              id="hero-cta-contact"
+              id="about-hero-cta-primary"
               href="/contact"
-              className="btn-primary inline-flex items-center justify-center rounded-full bg-black px-6 sm:px-7 py-3 sm:py-3.5 text-[15px] sm:text-base font-medium text-white transition-all hover:bg-slate-800 hover:shadow-lg hover:-translate-y-0.5 shadow-md"
+              className="btn-primary inline-flex items-center justify-center rounded-full bg-black px-7 sm:px-8 py-3.5 sm:py-4 text-[15px] sm:text-base font-medium text-white transition-colors hover:bg-slate-800 shadow-sm"
               style={{ color: "#ffffff" }}
             >
-              <span style={{ color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>Work With Us</span>
+              <span style={{ color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
+                Start a Conversation
+              </span>
             </Link>
+
             <Link
-              id="hero-cta-products"
-              href="/products"
-              className="btn-outline inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-6 sm:px-7 py-3 sm:py-3.5 text-[15px] sm:text-base font-medium text-black transition-all hover:bg-slate-50 hover:border-slate-400 shadow-none hover:shadow-none"
+              id="about-hero-cta-secondary"
+              href="/solutions"
+              className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-7 sm:px-8 py-3.5 sm:py-4 text-[15px] sm:text-base font-medium text-black transition-colors hover:bg-slate-50 shadow-xs"
               style={{ color: "#000000" }}
             >
-              <span style={{ color: "#000000", WebkitTextFillColor: "#000000" }}>Explore Our Products</span>
+              <span style={{ color: "#000000", WebkitTextFillColor: "#000000" }}>
+                Explore Solutions
+              </span>
             </Link>
           </div>
         </div>
       </section>
 
-      {/* 2. OUR STORY & PERSPECTIVE */}
-      <section className="border-t border-black/[0.06] bg-white py-20 lg:py-28">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start text-left">
-            <div className="lg:col-span-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-                OUR STORY
-              </p>
-              <h2 className="mt-3 text-2xl sm:text-3xl lg:text-4xl font-normal tracking-tight text-black leading-snug">
-                Built on engineering velocity and practical craftsmanship.
-              </h2>
-            </div>
-
-            <div className="lg:col-span-7 space-y-5 text-sm sm:text-base leading-relaxed text-slate-600 font-normal">
-              <p>
-                Every business has processes that can work better, ideas that deserve to be built, and opportunities waiting to be explored.
-              </p>
-              <p>
-                Zinfell exists to help businesses act on those opportunities. We work across the complete digital lifecycle—from understanding a challenge and designing a solution to developing, launching, and scaling the technology behind it.
-              </p>
-              <p>
-                We also build our own software products, including <strong className="text-black font-medium">ZevioDesk</strong>, giving us a founder-level perspective on the challenges of architecting, deploying, and maintaining mission-critical platforms in the real world.
-              </p>
-            </div>
-          </div>
-
-          {/* Mission & Vision Split Cards */}
-          <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-            <div className="rounded-2xl border border-black/[0.06] bg-[#FDFCFC] p-8 sm:p-10 text-left">
-              <span className="text-[11px] font-mono uppercase tracking-widest text-slate-400">
-                OUR MISSION
-              </span>
-              <h3 className="mt-2.5 text-xl sm:text-2xl font-medium tracking-tight text-black">
-                Make technology useful, accessible, and impactful.
-              </h3>
-              <p className="mt-3 text-xs sm:text-[14px] leading-relaxed text-slate-600 font-normal">
-                We turn complex enterprise requirements into straightforward, reliable digital experiences and automation systems that help businesses operate with precision.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-black/[0.06] bg-[#FDFCFC] p-8 sm:p-10 text-left">
-              <span className="text-[11px] font-mono uppercase tracking-widest text-slate-400">
-                OUR VISION
-              </span>
-              <h3 className="mt-2.5 text-xl sm:text-2xl font-medium tracking-tight text-black">
-                Build technology that businesses can scale with.
-              </h3>
-              <p className="mt-3 text-xs sm:text-[14px] leading-relaxed text-slate-600 font-normal">
-                We create lasting value through resilient software architecture, intelligent workflow automation, and proprietary SaaS platforms that solve genuine operational challenges.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. WHAT WE BELIEVE */}
-      <section className="border-t border-black/[0.06] bg-slate-50/50 py-20 lg:py-28">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 text-left">
-          <div className="max-w-2xl mb-12 sm:mb-14">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-              CORE VALUES
-            </p>
-            <h2 className="mt-2.5 text-2xl sm:text-3xl lg:text-4xl font-normal tracking-tight text-black leading-snug">
-              What we believe guides every line of code.
+      {/* 2. OUR PHILOSOPHY */}
+      <section className="py-16 sm:py-20 lg:py-24">
+        <div className="mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-14 xl:px-16">
+          {/* Centered Section Header Matching Hero */}
+          <div className="mx-auto max-w-3xl flex flex-col items-center text-center mb-12 sm:mb-14 lg:mb-16">
+            <SectionEyebrow>
+              {aboutContent.philosophy.eyebrow}
+            </SectionEyebrow>
+            <h2 className="text-2xl sm:text-3xl lg:text-[2.25rem] font-normal tracking-tight text-black">
+              Practical, high-precision engineering for the long term.
             </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
-            {BELIEFS.map((belief) => (
-              <div
-                key={belief.number}
-                className="rounded-2xl border border-black/[0.06] bg-white p-6 sm:p-7 flex flex-col justify-between"
-              >
-                <div>
-                  <span className="text-[11px] font-mono text-slate-400 tracking-widest">
-                    {belief.number}
-                  </span>
-                  <h3 className="mt-3 text-base sm:text-[17px] font-medium tracking-tight text-black leading-snug">
-                    {belief.title}
-                  </h3>
-                  <p className="mt-2 text-xs sm:text-[13.5px] leading-relaxed text-slate-600 font-normal">
-                    {belief.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. WHAT WE DO (CAPABILITIES GRID) */}
-      <section className="border-t border-black/[0.06] bg-white py-20 lg:py-28">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 text-left">
-          <div className="max-w-2xl mb-12 sm:mb-14">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-              SERVICES &amp; CAPABILITIES
+            <p className="mt-4 sm:mt-5 max-w-2xl text-[15px] sm:text-[16px] lg:text-[17px] leading-[1.65] text-[#3d3d3d] font-normal">
+              {aboutContent.philosophy.intro}
             </p>
-            <h2 className="mt-2.5 text-2xl sm:text-3xl lg:text-4xl font-normal tracking-tight text-black leading-snug">
-              Full-lifecycle engineering for ambitious teams.
-            </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
-            {CAPABILITIES.map((cap) => (
-              <div
-                key={cap.title}
-                className="rounded-2xl border border-black/[0.06] bg-white p-6 sm:p-7 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F4F3F0] text-black mb-5">
-                    <CapabilityIcon id={cap.id} />
+          {/* Split Block: Left Image + Right Points & Button (Matching Reference Design) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+            {/* Left Image: Futuristic Pastel Sunrise Over Misty Dunes.avif */}
+            <div className="lg:col-span-6 relative aspect-square sm:aspect-[4/3] lg:aspect-square w-full rounded-[28px] sm:rounded-[36px] overflow-hidden border border-black/[0.07] shadow-xs">
+              <Image
+                src="/Futuristic Pastel Sunrise Over Misty Dunes.avif"
+                alt="Zinfell Engineering Philosophy"
+                fill
+                priority
+                className="object-cover"
+              />
+            </div>
+
+            {/* Right Points + CTA Button */}
+            <div className="lg:col-span-6 flex flex-col justify-between h-full py-2 sm:py-4 space-y-8">
+              <div className="space-y-6 sm:space-y-8">
+                {/* Point 1 */}
+                <div className="flex items-start gap-4">
+                  <SparkleIcon />
+                  <div className="space-y-1">
+                    <h3 className="text-lg sm:text-[19px] font-semibold text-black tracking-tight">
+                      B2B & SaaS AI Engineering
+                    </h3>
+                    <p className="text-[14px] sm:text-[15px] leading-relaxed text-black/70 font-normal">
+                      {aboutContent.philosophy.points[0]}
+                    </p>
                   </div>
-                  <h3 className="text-base sm:text-[17px] font-medium tracking-tight text-black leading-snug">
-                    {cap.title}
-                  </h3>
-                  <p className="mt-2 text-xs sm:text-[13.5px] leading-relaxed text-slate-600 font-normal">
-                    {cap.desc}
-                  </p>
+                </div>
+
+                {/* Point 2 */}
+                <div className="flex items-start gap-4">
+                  <SparkleIcon />
+                  <div className="space-y-1">
+                    <h3 className="text-lg sm:text-[19px] font-semibold text-black tracking-tight">
+                      First-Party Product Discipline
+                    </h3>
+                    <p className="text-[14px] sm:text-[15px] leading-relaxed text-black/70 font-normal">
+                      {aboutContent.philosophy.points[1]}
+                    </p>
+                  </div>
                 </div>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* 5. PRODUCT PHILOSOPHY (ZEVIODESK HIGHLIGHT) */}
-      <section className="border-t border-black/[0.06] bg-slate-50/50 py-20 lg:py-28">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          <div className="rounded-[28px] sm:rounded-[32px] border border-black/[0.08] bg-white p-8 sm:p-12 lg:p-16 text-left shadow-[0_4px_30px_-10px_rgba(0,0,0,0.03)]">
-            <div className="max-w-2xl">
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-                PRODUCT PHILOSOPHY
-              </span>
-              <h2 className="mt-3 text-2xl sm:text-3xl lg:text-4xl font-normal tracking-tight text-black leading-snug">
-                We don&apos;t just build technology for clients. We engineer products of our own.
-              </h2>
-              <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-600 font-normal">
-                <strong className="text-black font-medium">ZevioDesk</strong> is proof of our execution: an all-in-one operating platform engineered for electronics repair businesses, integrating service intake tickets, parts inventory, WhatsApp CRM alerts, and POS billing.
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
-                <a
-                  href="https://zeviodesk.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-primary inline-flex items-center justify-center gap-2 rounded-full bg-black px-6 sm:px-7 py-3 sm:py-3.5 text-sm sm:text-base font-medium text-white transition-all hover:bg-slate-800 shadow-md"
-                  style={{ color: "#ffffff" }}
-                >
-                  <span style={{ color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>Discover ZevioDesk</span>
-                  <ExternalLink className="h-4 w-4" style={{ color: "#ffffff" }} />
-                </a>
-
+              {/* Bottom Full-Width Dark Pill Button */}
+              <div className="pt-2 sm:pt-4">
                 <Link
                   href="/contact"
-                  className="btn-outline inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-6 sm:px-7 py-3 sm:py-3.5 text-sm sm:text-base font-medium text-black transition-all hover:bg-slate-50 hover:border-slate-400"
-                  style={{ color: "#000000" }}
+                  className="w-full inline-flex items-center justify-center rounded-full bg-[#202124] py-3.5 sm:py-4 text-[14px] sm:text-[15px] font-medium text-white shadow-xs transition-colors hover:bg-black"
+                  style={{ color: "#ffffff" }}
                 >
-                  <span style={{ color: "#000000", WebkitTextFillColor: "#000000" }}>Work With Us</span>
+                  <span style={{ color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
+                    Start a Conversation
+                  </span>
                 </Link>
               </div>
             </div>
           </div>
         </div>
       </section>
+
+      {/* 3. CORE PRINCIPLES */}
+      <section className="py-16 sm:py-20 lg:py-24 bg-[#FDFCFC]">
+        <div className="mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-14 xl:px-16">
+          <div className="mx-auto max-w-2xl flex flex-col items-center text-center mb-12 sm:mb-14 lg:mb-16">
+            <SectionEyebrow>
+              CORE PRINCIPLES
+            </SectionEyebrow>
+            <h2 className="text-2xl sm:text-3xl lg:text-[2.25rem] font-normal tracking-tight text-black">
+              The foundational standards behind every system we engineer.
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+            {aboutContent.principles.map((item, idx) => {
+              const style = principleStyles[idx % principleStyles.length];
+              return (
+                <div
+                  key={item.number}
+                  className="rounded-[22px] sm:rounded-[26px] bg-white p-5 sm:p-6 lg:p-7 border border-black/[0.07] flex items-center gap-4 sm:gap-5 shadow-[0_2px_8px_rgba(0,0,0,0.02)]"
+                >
+                  {/* Squircle Badge (Image part with tactile grain) */}
+                  <div
+                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-[18px] sm:rounded-[22px] shrink-0 flex items-center justify-center p-3 relative overflow-hidden border border-black/[0.04] shadow-xs"
+                    style={{ background: style.bg }}
+                  >
+                    {/* Grain overlay on the image/badge part */}
+                    <div
+                      className="absolute inset-0 pointer-events-none opacity-60 mix-blend-overlay z-[1]"
+                      style={{
+                        backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='badgeNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23badgeNoise)'/%3E%3C/svg%3E")`,
+                        backgroundSize: "120px 120px",
+                      }}
+                    />
+                    <div className="relative z-10 flex items-center justify-center">
+                      {style.icon}
+                    </div>
+                  </div>
+
+                  {/* Content */}
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-base sm:text-[17px] lg:text-[18px] font-semibold text-black tracking-tight leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1 text-[13px] sm:text-[14px] leading-relaxed text-black/65 font-normal">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. FINAL CTA */}
+      <FinalCta
+        title="Ready to align AI with your business strengths and growth ambitions?"
+        description="Start with a focused 15-minute conversation with our engineering team. We'll explore your workflows and map out a clear, practical path to deployment."
+        buttonText="Start a Conversation"
+        buttonHref="/contact"
+      />
     </div>
   );
 }

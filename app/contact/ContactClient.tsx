@@ -1,24 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-
-const SERVICE_PILLS = [
-  "Web Application",
-  "Mobile App",
-  "AI & Automation",
-  "UI/UX Design",
-  "Custom Software",
-  "Consulting",
-];
+import { contactContent } from "@/data/siteContent";
+import { countryCodes } from "@/data/countryCodes";
+import SectionEyebrow from "@/app/components/SectionEyebrow";
+import { Mail, Globe2, Clock, CheckCircle2, ChevronRight } from "lucide-react";
 
 export default function ContactClient() {
   const [formData, setFormData] = useState({
-    name: "",
+    firstName: "",
+    lastName: "",
     email: "",
+    countryCode: "India (+91)",
+    phone: "",
     company: "",
-    service: "Web Application",
-    message: "",
+    goals: "",
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -27,7 +23,6 @@ export default function ContactClient() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    // Simulate API processing
     setTimeout(() => {
       setIsSubmitting(false);
       setSubmitted(true);
@@ -35,280 +30,271 @@ export default function ContactClient() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#FDFCFC] text-black">
-      {/* 1. HERO SECTION (Consistent with Home, About & Solutions Hero Architecture) */}
-      <section
-        id="hero"
-        aria-labelledby="hero-heading"
-        className="relative isolate flex min-h-[50vh] sm:min-h-[54vh] lg:min-h-[58vh] flex-col justify-center overflow-hidden bg-[#FDFCFC] text-black pt-32 pb-14 sm:pt-36 sm:pb-16 lg:pt-40 lg:pb-20"
-      >
-        <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12 lg:gap-12">
-            {/* Left Column: Heading */}
-            <div className="lg:col-span-7">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500 mb-3">
-                LET&apos;S TALK
-              </p>
+    <main className="relative min-h-screen bg-[#FDFCFC] text-black pt-32 pb-16 sm:pt-36 sm:pb-20 lg:pt-40 lg:pb-24">
+      <div className="mx-auto w-full max-w-[1280px] px-6 sm:px-10 lg:px-14 xl:px-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 xl:gap-16 items-start">
+          
+          {/* Left Column: Hero Narrative + Direct Contact Details */}
+          <div className="lg:col-span-5 space-y-8 lg:sticky lg:top-32">
+            <div>
+              <SectionEyebrow align="start">
+                {contactContent.hero.badge}
+              </SectionEyebrow>
               <h1
-                id="hero-heading"
-                className="text-3xl font-normal leading-[1.18] tracking-tight text-black sm:text-4xl lg:text-[2.75rem]"
+                id="contact-heading"
+                className="text-3xl font-normal leading-[1.18] tracking-tight text-[#1f1f1f] sm:text-4xl lg:text-[2.65rem] xl:text-[2.75rem]"
               >
-                Tell us what you&apos;re building.
+                {contactContent.hero.headline}
               </h1>
+              <p className="mt-4 text-[14.5px] sm:text-[15.5px] leading-relaxed text-[#3d3d3d] font-normal">
+                {contactContent.hero.subheadline}
+              </p>
             </div>
 
-            {/* Right Column: Narrative Subtitle */}
-            <div className="lg:col-span-5 lg:pl-4">
-              <p className="max-w-lg text-[14px] leading-[1.6] text-black sm:text-[14.5px] lg:text-[15.5px]">
-                Have an idea for a web platform, mobile app, AI automation workflow, or proprietary software? Drop us a brief note and we&apos;ll get back to you within 24 business hours.
+            {/* Direct Contact Details Card */}
+            <div className="rounded-3xl bg-[#F5F3F1] p-6 sm:p-8 space-y-5 border border-black/5">
+              <span className="text-[11px] font-mono uppercase tracking-widest text-slate-500 font-semibold block">
+                DIRECT CONTACT DETAILS
+              </span>
+
+              <div className="space-y-4 text-xs sm:text-[14px] text-black/80 font-normal">
+                <div className="flex items-start gap-3.5">
+                  <Mail className="w-4 h-4 text-slate-600 shrink-0 mt-0.5" />
+                  <div>
+                    <strong className="block text-black font-medium">Email</strong>
+                    <a
+                      href={`mailto:${contactContent.details.email}`}
+                      className="text-black underline underline-offset-2"
+                    >
+                      {contactContent.details.email}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3.5">
+                  <Globe2 className="w-4 h-4 text-slate-600 shrink-0 mt-0.5" />
+                  <div>
+                    <strong className="block text-black font-medium">Availability</strong>
+                    <span>{contactContent.details.availability}</span>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3.5">
+                  <Clock className="w-4 h-4 text-slate-600 shrink-0 mt-0.5" />
+                  <div>
+                    <strong className="block text-black font-medium">Response Time</strong>
+                    <span>{contactContent.details.responseTime}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Architecture Call Highlight */}
+            <div className="rounded-3xl bg-white p-6 sm:p-8 border border-black/5 space-y-2">
+              <h3 className="text-base font-medium text-black">
+                15-Minute Technical Exploration
+              </h3>
+              <p className="text-xs sm:text-[13.5px] text-black/70 leading-relaxed font-normal">
+                Speak directly with an AI engineer to review your existing stack, data privacy requirements, and deployment goals with zero sales friction.
               </p>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* 2. SIMPLE & EFFECTIVE FORM + SIDEBAR */}
-      <section className="border-t border-black/[0.06] bg-slate-50/40 py-16 sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-            {/* Left Column (7 cols): Simple & Effective Contact Form */}
-            <div className="lg:col-span-7 rounded-2xl border border-black/[0.06] bg-white p-6 sm:p-9 lg:p-11 shadow-[0_4px_30px_-10px_rgba(0,0,0,0.02)]">
+          {/* Right Column: Inquiry Form */}
+          <div className="lg:col-span-7">
+            <div className="rounded-3xl bg-white p-6 sm:p-9 lg:p-11 text-black border border-black/[0.08] shadow-[0_2px_12px_rgba(0,0,0,0.02)]">
               {submitted ? (
-                <div className="py-14 sm:py-16 text-center space-y-4">
-                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F4F3F0] text-black">
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="h-7 w-7 text-black"
-                    >
-                      <path d="M20 6L9 17l-5-5" />
-                    </svg>
+                <div className="text-center py-12 sm:py-16 space-y-4">
+                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-black text-white">
+                    <CheckCircle2 className="h-7 w-7 text-white" />
                   </div>
-                  <h3 className="text-2xl sm:text-[26px] font-medium tracking-tight text-black">
-                    Thank you! We received your message.
+                  <h3 className="text-2xl font-normal text-black">
+                    Inquiry Received
                   </h3>
-                  <p className="max-w-md mx-auto text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-                    Our engineering team will review your project details and reach out to{" "}
-                    <strong className="text-black font-medium">{formData.email || "you"}</strong> within 24 business hours.
+                  <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+                    Thank you for reaching out. An AI engineer will review your workflows and reply within 24 hours.
                   </p>
-                  <div className="pt-4">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSubmitted(false);
-                        setFormData({
-                          name: "",
-                          email: "",
-                          company: "",
-                          service: "Web Application",
-                          message: "",
-                        });
-                      }}
-                      className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-2.5 text-xs sm:text-sm font-medium text-black transition-all hover:bg-slate-50 hover:border-slate-400"
-                    >
-                      Send Another Message
-                    </button>
-                  </div>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  {/* Two-Column: Name & Email */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
+                  {/* Form Header */}
+                  <div className="pb-1 sm:pb-2">
+                    <h2 className="text-2xl sm:text-[1.75rem] font-medium tracking-tight text-[#222222]">
+                      Let&apos;s start with you
+                    </h2>
+                  </div>
+
+                  {/* Row 1: First Name & Last Name */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2">
-                        Your Name <span className="text-red-500">*</span>
+                      <label
+                        htmlFor="firstName"
+                        className="block text-xs sm:text-[13px] font-medium text-[#2D2D2D] mb-1.5"
+                      >
+                        First Name <span className="text-red-500">*</span>
                       </label>
                       <input
+                        id="firstName"
                         type="text"
                         required
-                        value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-black focus:border-black focus:bg-white focus:outline-none transition-colors"
+                        placeholder="Alex"
+                        value={formData.firstName}
+                        onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
+                        className="w-full rounded-xl sm:rounded-2xl border border-black/10 bg-white px-4 py-3.5 text-sm sm:text-[15px] text-black placeholder:text-black/35 focus:border-black focus:outline-none focus:ring-1 focus:ring-black transition-colors"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2">
+                      <label
+                        htmlFor="lastName"
+                        className="block text-xs sm:text-[13px] font-medium text-[#2D2D2D] mb-1.5"
+                      >
+                        Last Name <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        id="lastName"
+                        type="text"
+                        required
+                        placeholder="Reynolds"
+                        value={formData.lastName}
+                        onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
+                        className="w-full rounded-xl sm:rounded-2xl border border-black/10 bg-white px-4 py-3.5 text-sm sm:text-[15px] text-black placeholder:text-black/35 focus:border-black focus:outline-none focus:ring-1 focus:ring-black transition-colors"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Row 2: Work Email & Company */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                    <div>
+                      <label
+                        htmlFor="email"
+                        className="block text-xs sm:text-[13px] font-medium text-[#2D2D2D] mb-1.5"
+                      >
                         Work Email <span className="text-red-500">*</span>
                       </label>
                       <input
+                        id="email"
                         type="email"
                         required
+                        placeholder="alex@company.com"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-black focus:border-black focus:bg-white focus:outline-none transition-colors"
+                        className="w-full rounded-xl sm:rounded-2xl border border-black/10 bg-white px-4 py-3.5 text-sm sm:text-[15px] text-black placeholder:text-black/35 focus:border-black focus:outline-none focus:ring-1 focus:ring-black transition-colors"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="company"
+                        className="block text-xs sm:text-[13px] font-medium text-[#2D2D2D] mb-1.5"
+                      >
+                        Company <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        id="company"
+                        type="text"
+                        required
+                        placeholder="Acme Corp"
+                        value={formData.company}
+                        onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                        className="w-full rounded-xl sm:rounded-2xl border border-black/10 bg-white px-4 py-3.5 text-sm sm:text-[15px] text-black placeholder:text-black/35 focus:border-black focus:outline-none focus:ring-1 focus:ring-black transition-colors"
                       />
                     </div>
                   </div>
 
-                  {/* Company or Website (Optional) */}
-                  <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2">
-                      Company / Organization <span className="text-slate-400 font-normal lowercase">(optional)</span>
-                    </label>
-                    <input
-                      type="text"
-                      value={formData.company}
-                      onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-sm text-black focus:border-black focus:bg-white focus:outline-none transition-colors"
-                    />
-                  </div>
+                  {/* Row 3: Country Code & Phone Number (Generous width so country is fully visible) */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                    <div>
+                      <label
+                        htmlFor="countryCode"
+                        className="block text-xs sm:text-[13px] font-medium text-[#2D2D2D] mb-1.5"
+                      >
+                        Country code
+                      </label>
+                      <div className="relative">
+                        <select
+                          id="countryCode"
+                          value={formData.countryCode}
+                          onChange={(e) => setFormData({ ...formData, countryCode: e.target.value })}
+                          className="w-full appearance-none rounded-xl sm:rounded-2xl border border-black/10 bg-white px-4 py-3.5 text-sm sm:text-[15px] text-black focus:border-black focus:outline-none focus:ring-1 focus:ring-black transition-colors pr-9 cursor-pointer truncate"
+                        >
+                          {countryCodes.map((c) => (
+                            <option key={`${c.name}-${c.dialCode}`} value={c.label}>
+                              {c.label}
+                            </option>
+                          ))}
+                        </select>
+                        <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-black/50">
+                          <svg className="h-4 w-4 fill-current" viewBox="0 0 20 20">
+                            <path
+                              fillRule="evenodd"
+                              d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                              clipRule="evenodd"
+                            />
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
 
-                  {/* Quick Service Category Selector */}
-                  <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2.5">
-                      What can we help you build?
-                    </label>
-                    <div className="flex flex-wrap gap-2">
-                      {SERVICE_PILLS.map((pill) => {
-                        const isSelected = formData.service === pill;
-                        return (
-                          <button
-                            key={pill}
-                            type="button"
-                            onClick={() => setFormData({ ...formData, service: pill })}
-                            className={`rounded-full px-4 py-2 text-xs sm:text-[13px] font-medium transition-all ${
-                              isSelected
-                                ? "bg-black text-white shadow-sm"
-                                : "border border-slate-200 bg-slate-50/70 text-slate-700 hover:bg-slate-100 hover:border-slate-300"
-                            }`}
-                          >
-                            {pill}
-                          </button>
-                        );
-                      })}
+                    <div>
+                      <label
+                        htmlFor="phone"
+                        className="block text-xs sm:text-[13px] font-medium text-[#2D2D2D] mb-1.5"
+                      >
+                        Phone number <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        id="phone"
+                        type="tel"
+                        required
+                        placeholder="98765 43210"
+                        value={formData.phone}
+                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        className="w-full rounded-xl sm:rounded-2xl border border-black/10 bg-white px-4 py-3.5 text-sm sm:text-[15px] text-black placeholder:text-black/35 focus:border-black focus:outline-none focus:ring-1 focus:ring-black transition-colors"
+                      />
                     </div>
                   </div>
 
-                  {/* Message Field */}
+                  {/* Row 4: Tell us about your goals or workflows (Instead of Role / Title) */}
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2">
-                      Project Details <span className="text-red-500">*</span>
+                    <label
+                      htmlFor="goals"
+                      className="block text-xs sm:text-[13px] font-medium text-[#2D2D2D] mb-1.5"
+                    >
+                      Tell us about your goals or workflows <span className="text-red-500">*</span>
                     </label>
                     <textarea
-                      required
+                      id="goals"
                       rows={4}
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50/50 p-4 text-sm text-black focus:border-black focus:bg-white focus:outline-none transition-colors resize-y leading-relaxed"
+                      required
+                      placeholder="CEO, VP Product, CTO, Engineering Lead — tell us about what you want to build, current operational friction, or timeline..."
+                      value={formData.goals}
+                      onChange={(e) => setFormData({ ...formData, goals: e.target.value })}
+                      className="w-full rounded-xl sm:rounded-2xl border border-black/10 bg-white px-4 py-3.5 text-sm sm:text-[15px] text-black placeholder:text-black/35 focus:border-black focus:outline-none focus:ring-1 focus:ring-black transition-colors resize-none"
                     />
                   </div>
 
-                  {/* Submit Button */}
-                  <div className="pt-2">
+                  {/* Submit Button (Bottom Right "Submit") */}
+                  <div className="flex justify-end pt-2 sm:pt-3">
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-black px-8 py-3.5 text-sm sm:text-base font-medium text-white transition-all hover:bg-slate-800 disabled:opacity-50 shadow-md"
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-[#18191f] hover:bg-black px-8 py-3.5 text-sm sm:text-[15px] font-medium text-white shadow-xs transition-colors disabled:opacity-50"
                       style={{ color: "#ffffff" }}
                     >
                       <span style={{ color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
-                        {isSubmitting ? "Sending..." : "Send Message"}
+                        {isSubmitting ? "Submitting..." : "Submit"}
                       </span>
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        className="h-4 w-4"
-                        style={{ color: "#ffffff" }}
-                      >
-                        <line x1="5" y1="12" x2="19" y2="12" />
-                        <polyline points="12 5 19 12 12 19" />
-                      </svg>
+                      <ChevronRight className="w-4 h-4 text-white" />
                     </button>
                   </div>
                 </form>
               )}
             </div>
-
-            {/* Right Column (5 cols): What Happens Next & Direct Contact */}
-            <div className="lg:col-span-5 space-y-6 text-left">
-              {/* Card 1: What Happens Next */}
-              <div className="rounded-2xl border border-black/[0.06] bg-white p-6 sm:p-8 space-y-5 shadow-[0_4px_30px_-10px_rgba(0,0,0,0.02)]">
-                <span className="text-[11px] font-mono uppercase tracking-widest text-slate-400">
-                  WHAT HAPPENS NEXT
-                </span>
-
-                <div className="space-y-4">
-                  <div className="flex items-start gap-3.5">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F4F3F0] text-[11px] font-mono font-medium text-black shrink-0 mt-0.5">
-                      1
-                    </span>
-                    <div>
-                      <h4 className="text-sm font-medium text-black">Fast Review</h4>
-                      <p className="mt-1 text-xs sm:text-[13px] leading-relaxed text-slate-600 font-normal">
-                        We review your requirements, technical feasibility, and goals within 24 business hours.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3.5">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F4F3F0] text-[11px] font-mono font-medium text-black shrink-0 mt-0.5">
-                      2
-                    </span>
-                    <div>
-                      <h4 className="text-sm font-medium text-black">Discovery Discussion</h4>
-                      <p className="mt-1 text-xs sm:text-[13px] leading-relaxed text-slate-600 font-normal">
-                        We arrange a straightforward conversation to clarify scope, timeline, and architectural approach.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3.5">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F4F3F0] text-[11px] font-mono font-medium text-black shrink-0 mt-0.5">
-                      3
-                    </span>
-                    <div>
-                      <h4 className="text-sm font-medium text-black">Roadmap & Proposal</h4>
-                      <p className="mt-1 text-xs sm:text-[13px] leading-relaxed text-slate-600 font-normal">
-                        You receive a transparent engineering proposal with fixed milestones and zero hidden surprises.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Card 2: Direct Contact */}
-              <div className="rounded-2xl border border-black/[0.06] bg-white p-6 sm:p-8 space-y-4 shadow-[0_4px_30px_-10px_rgba(0,0,0,0.02)]">
-                <span className="text-[11px] font-mono uppercase tracking-widest text-slate-400">
-                  DIRECT CONTACT
-                </span>
-
-                <div>
-                  <a
-                    href="mailto:support@zinfell.com"
-                    className="inline-flex items-center gap-2.5 text-base sm:text-lg font-medium text-black hover:text-slate-600 transition-colors"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.75"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="h-5 w-5 text-black"
-                    >
-                      <rect x="2" y="4" width="20" height="16" rx="2" />
-                      <path d="M22 7l-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                    </svg>
-                    <span>support@zinfell.com</span>
-                  </a>
-                  <p className="mt-2 text-xs sm:text-[13px] text-slate-500 font-normal">
-                    We respond to every message within 24 business hours.
-                  </p>
-                </div>
-              </div>
-            </div>
           </div>
+
         </div>
-      </section>
-    </div>
+      </div>
+    </main>
   );
 }

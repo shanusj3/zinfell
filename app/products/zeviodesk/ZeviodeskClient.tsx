@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import SectionEyebrow from "@/app/components/SectionEyebrow";
 import {
   ArrowRight,
   ChevronDown,
@@ -181,13 +182,12 @@ export default function ZeviodeskClient() {
           <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-4xl text-center">
               {/* Eyebrow */}
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#A78BFA]/30 bg-[#151615] px-4 py-1.5 text-xs font-mono font-medium tracking-[0.2em] text-[#A78BFA] shadow-[0_0_20px_rgba(167,139,250,0.15)] backdrop-blur-md">
-                <Sparkles className="h-3.5 w-3.5 text-[#A78BFA]" />
-                <span>A PRODUCT BY ZINFELL</span>
-              </div>
+              <SectionEyebrow variant="dark">
+                A PRODUCT BY ZINFELL
+              </SectionEyebrow>
 
               {/* Title */}
-              <h1 className="mt-8 text-4xl font-extrabold tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl leading-[1.08]">
+              <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl leading-[1.08]">
                 Run your repair business from{" "}
                 <span className="bg-gradient-to-r from-white via-[#E0E7FF] to-[#A78BFA] bg-clip-text text-transparent">
                   one connected platform.
@@ -196,7 +196,7 @@ export default function ZeviodeskClient() {
 
               {/* Description */}
               <p className="mt-6 text-base sm:text-lg leading-relaxed text-[#94A3B8] max-w-3xl mx-auto">
-                Managing a repair business shouldn't mean switching between spreadsheets, messages, paper slips, and disconnected tools.{" "}
+                Managing a repair business shouldn&apos;t mean switching between spreadsheets, messages, paper slips, and disconnected tools.{" "}
                 <strong className="text-white font-medium">Zeviodesk</strong> brings repair-shop operations into one place—organizing service requests, tracking repairs, managing inventory, and maintaining complete customer records.
               </p>
 
@@ -681,8 +681,24 @@ export default function ZeviodeskClient() {
               <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
                 How Zeviodesk fits into your daily routine.
               </h2>
-              <p className="mt-4 text-sm sm:text-base text-[#94A3B8]">
-                Customer enquiry → Service ticket → Repair tracking → Billing → Customer update
+              <p className="mt-4 text-sm sm:text-base text-[#94A3B8] inline-flex items-center justify-center flex-wrap gap-1.5">
+                <span>Customer enquiry</span>
+                <svg className="w-3.5 h-3.5 text-[#A78BFA] shrink-0" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <span>Service ticket</span>
+                <svg className="w-3.5 h-3.5 text-[#A78BFA] shrink-0" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <span>Repair tracking</span>
+                <svg className="w-3.5 h-3.5 text-[#A78BFA] shrink-0" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <span>Billing</span>
+                <svg className="w-3.5 h-3.5 text-[#A78BFA] shrink-0" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <span>Customer update</span>
               </p>
             </div>
 
@@ -703,11 +719,10 @@ export default function ZeviodeskClient() {
         {/* ========================================================================= */}
         <section className="py-20 lg:py-28 border-t border-white/10 bg-[#0E0F0E]">
           <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-            <div className="mx-auto max-w-3xl text-center">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#A78BFA]/30 bg-[#151615] px-4 py-1.5 text-xs font-mono font-medium text-[#A78BFA]">
-                <Calculator className="h-3.5 w-3.5" />
-                <span>OPERATIONAL ROI CALCULATOR</span>
-              </div>
+            <div className="mx-auto max-w-3xl text-center flex flex-col items-center">
+              <SectionEyebrow variant="dark">
+                OPERATIONAL ROI CALCULATOR
+              </SectionEyebrow>
               <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
                 Calculate your monthly time & revenue savings.
               </h2>

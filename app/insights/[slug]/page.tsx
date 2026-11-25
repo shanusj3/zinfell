@@ -261,7 +261,22 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                     <div className="mt-4 flex items-center justify-between text-[11px] text-[#94A3B8] border-t border-white/5 pt-3">
                       <span>{rel.readTime}</span>
                       <span className="font-semibold text-[#A78BFA] group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
-                        Read →
+                        <span>Read</span>
+                        <svg
+                          className="w-3 h-3"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M3 8H13M13 8L9 4M13 8L9 12"
+                            stroke="currentColor"
+                            strokeWidth="1.75"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
                       </span>
                     </div>
                   </Link>

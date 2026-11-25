@@ -1,239 +1,306 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import SectionEyebrow from "./SectionEyebrow";
+
+/* Pre-computed concentric wavy contour rings matching Final CTA section aesthetic */
+const CTA_WAVY_RINGS_SQUARE: string[] = (() => {
+  const cx = 150;
+  const cy = 150;
+  const radii = [56, 110, 172, 242, 320];
+
+  return radii.map((r) => {
+    const points: string[] = [];
+    const steps = 140;
+    for (let i = 0; i <= steps; i++) {
+      const angle = (i / steps) * 2 * Math.PI;
+      // 4-corner rounded squircle modulation
+      const corner = 1 + 0.08 * Math.cos(4 * angle);
+      // High-frequency acoustic ripple wave (32 oscillations)
+      const wave = Math.sin(32 * angle) * (1.5 + (r / 180) * 1.8);
+      const radius = r * corner + wave;
+      const x = (cx + radius * Math.cos(angle)).toFixed(1);
+      const y = (cy + radius * Math.sin(angle)).toFixed(1);
+      points.push(`${i === 0 ? "M" : "L"} ${x} ${y}`);
+    }
+    points.push("Z");
+    return points.join(" ");
+  });
+})();
+
+/* CTA section signature topographic line shapes with coordinate crosshair axes */
+function CtaTopographicCardLines() {
+  return (
+    <div className="absolute inset-0 pointer-events-none overflow-hidden select-none">
+      <svg
+        viewBox="0 0 300 300"
+        className="w-full h-full"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        {/* Subtle coordinate crosshair axes */}
+        <g stroke="white" strokeOpacity="0.2" strokeWidth="1" strokeDasharray="3 4">
+          <line x1="150" y1="0" x2="150" y2="300" />
+          <line x1="0" y1="150" x2="300" y2="150" />
+          <line x1="0" y1="0" x2="300" y2="300" strokeOpacity="0.1" />
+          <line x1="0" y1="300" x2="300" y2="0" strokeOpacity="0.1" />
+        </g>
+
+        {/* Concentric Wavy Ripple Shapes matching CTA section */}
+        <g fill="none" stroke="white" strokeWidth="1.15">
+          {CTA_WAVY_RINGS_SQUARE.map((d, idx) => (
+            <path
+              key={idx}
+              d={d}
+              strokeOpacity={0.24 + (idx % 2 === 0 ? 0.1 : 0.04)}
+            />
+          ))}
+        </g>
+      </svg>
+    </div>
+  );
+}
+
+const CAPABILITY_CARDS = [
+  {
+    id: "stack-integration",
+    title: "Tailored to Your Stack",
+    description: "Seamless Integration With Your Existing Tools & Data",
+    gradient: "linear-gradient(135deg, #d8b4fe 0%, #f472b6 48%, #c084fc 100%)",
+    icon: (
+      /* Bespoke Isometric Modular Stack / Data Pipeline Layers */
+      <svg viewBox="0 0 44 44" fill="none" className="h-11 w-11 drop-shadow-[0_4px_12px_rgba(0,0,0,0.15)]" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        {/* Top Floating Modular Plate */}
+        <path d="M22 5L36 12.5L22 20L8 12.5L22 5Z" fill="white" />
+        <path d="M22 7.8L32.2 12.5L22 17.2L11.8 12.5L22 7.8Z" fill="white" fillOpacity="0.3" />
+        
+        {/* Middle Tier Plate */}
+        <path d="M8 17.5L22 25L36 17.5L34 20L22 27L10 20L8 17.5Z" fill="white" fillOpacity="0.88" />
+        <path d="M8 20L22 27.5L36 20" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+        
+        {/* Lower Tier Plate */}
+        <path d="M8 26L22 33.5L36 26" stroke="white" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        
+        {/* Foundation Base Plate */}
+        <path d="M8 32L22 39.5L36 32" stroke="white" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
+  },
+  {
+    id: "multilingual-ai",
+    title: "50+ Languages",
+    description: "Natural Multilingual Text, Voice & Reasoning",
+    gradient: "linear-gradient(135deg, #a3e635 0%, #4ade80 45%, #38bdf8 100%)",
+    icon: (
+      /* Bespoke Multilingual Dialogue & Global Speech Sphere */
+      <svg viewBox="0 0 44 44" fill="none" className="h-11 w-11 drop-shadow-[0_4px_12px_rgba(0,0,0,0.15)]" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        {/* Global Globe Outer Ring */}
+        <circle cx="22" cy="22" r="16" stroke="white" strokeWidth="2.5" />
+        {/* Equator & Longitude Arcs */}
+        <ellipse cx="22" cy="22" rx="7.5" ry="16" stroke="white" strokeWidth="2" strokeOpacity="0.75" />
+        <line x1="6" y1="22" x2="38" y2="22" stroke="white" strokeWidth="2" strokeOpacity="0.75" />
+        
+        {/* Speech Dialogue Bubble Overlay in Center */}
+        <path
+          d="M17 14H27C28.6569 14 30 15.3431 30 17V23C30 24.6569 28.6569 26 27 26H24L21 29V26H17C15.3431 26 14 24.6569 14 23V17C14 15.3431 15.3431 14 17 14Z"
+          fill="white"
+        />
+        {/* Translation glyph dots */}
+        <circle cx="18.5" cy="20" r="1.25" fill="#4ade80" />
+        <circle cx="22" cy="20" r="1.25" fill="#4ade80" />
+        <circle cx="25.5" cy="20" r="1.25" fill="#4ade80" />
+      </svg>
+    ),
+  },
+  {
+    id: "data-privacy",
+    title: "Enterprise Data Privacy",
+    description: "Zero-Retention APIs & Private Deployment Options",
+    gradient: "linear-gradient(135deg, #fb923c 0%, #f97316 48%, #fb7185 100%)",
+    icon: (
+      /* Bespoke Protective Security Shield with Vault Lock Core */
+      <svg viewBox="0 0 44 44" fill="none" className="h-11 w-11 drop-shadow-[0_4px_12px_rgba(0,0,0,0.15)]" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        {/* Outer Armor Shield Contour */}
+        <path
+          d="M22 6L35 11.5V21.5C35 29.5 29.5 36.5 22 39C14.5 36.5 9 29.5 9 21.5V11.5L22 6Z"
+          fill="white"
+          fillOpacity="0.28"
+          stroke="white"
+          strokeWidth="2.4"
+          strokeLinejoin="round"
+        />
+        {/* Solid Inner Security Vault Lock */}
+        <rect x="16.5" y="19" width="11" height="9" rx="2.5" fill="white" />
+        <path
+          d="M18.5 19V15.5C18.5 13.567 20.067 12 22 12C23.933 12 25.5 13.567 25.5 15.5V19"
+          stroke="white"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+        />
+        {/* Keyhole slot */}
+        <circle cx="22" cy="23" r="1.2" fill="#f97316" />
+        <path d="M22 24.2V26" stroke="#f97316" strokeWidth="1.2" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+  {
+    id: "code-ownership",
+    title: "Full Code Ownership",
+    description: "Custom-Engineered Systems With Zero Lock-In",
+    gradient: "linear-gradient(135deg, #60a5fa 0%, #818cf8 50%, #c084fc 100%)",
+    icon: (
+      /* Bespoke Sovereign Code Brackets & Anchor Key */
+      <svg viewBox="0 0 44 44" fill="none" className="h-11 w-11 drop-shadow-[0_4px_12px_rgba(0,0,0,0.15)]" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        {/* Left Code Bracket */}
+        <path
+          d="M14 13L6 22L14 31"
+          stroke="white"
+          strokeWidth="3.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {/* Right Code Bracket */}
+        <path
+          d="M30 13L38 22L30 31"
+          stroke="white"
+          strokeWidth="3.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {/* Central Sovereign Key / Forward Slash Blade */}
+        <path
+          d="M25 11L19 33"
+          stroke="white"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
+        {/* Verified Ownership Ring in Center */}
+        <circle cx="22" cy="22" r="3.5" fill="white" />
+      </svg>
+    ),
+  },
+];
 
 export default function SocialProof() {
   return (
     <section
       id="social-proof"
       aria-labelledby="social-proof-heading"
-      className="w-full"
+      className="w-full bg-[#FDFCFC]"
     >
-      {/* 1. Main visual block with full-screen width background image */}
-      <div className="relative isolate w-full overflow-hidden py-16 sm:py-20 lg:py-24 text-white">
-        {/* Full screen width background: Custom gradient with authentic film grain effect */}
-        <div className="absolute inset-0 -z-10 w-full h-full pointer-events-none select-none overflow-hidden">
-          <div
-            className="absolute inset-0 w-full h-full"
-            style={{
-              background: `
-                radial-gradient(ellipse 70% 55% at 20% 20%, rgba(24, 62, 118, 0.6) 0%, transparent 70%),
-                radial-gradient(ellipse 60% 50% at 45% 35%, rgba(18, 48, 96, 0.5) 0%, transparent 65%),
-                radial-gradient(ellipse 80% 70% at 65% 55%, rgba(11, 30, 68, 0.85) 0%, transparent 70%),
-                radial-gradient(ellipse 70% 70% at 85% 85%, rgba(3, 8, 22, 0.95) 0%, transparent 70%),
-                linear-gradient(135deg, #15305b 0%, #0f2448 28%, #0a1935 55%, #061024 78%, #030814 100%)
-              `,
-            }}
-          />
-          {/* Film Grain Texture Overlay */}
-          <svg
-            className="absolute inset-0 h-full w-full opacity-65 mix-blend-overlay pointer-events-none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <filter id="social-proof-grain">
-              <feTurbulence
-                type="fractalNoise"
-                baseFrequency="0.8"
-                numOctaves="4"
-                stitchTiles="stitch"
-              />
-              <feColorMatrix type="saturate" values="0" />
-            </filter>
-            <rect width="100%" height="100%" filter="url(#social-proof-grain)" />
-          </svg>
-        </div>
+      {/* 1. Main visual block with clean white background & Centered Alignment */}
+      <div className="relative isolate w-full overflow-hidden pt-20 pb-16 sm:pt-24 sm:pb-20 lg:pt-28 lg:pb-24 text-black">
+        <div className="mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-14 xl:px-16">
+          {/* Centered Heading and Description (Matching Hero Section Alignment) */}
+          <div className="mx-auto max-w-3xl flex flex-col items-center text-center mb-14 sm:mb-16 lg:mb-20">
+            <SectionEyebrow>Core Capabilities & Trust</SectionEyebrow>
+            <h2
+              id="social-proof-heading"
+              className="max-w-3xl text-2xl font-normal leading-[1.2] tracking-tight text-[#1f1f1f] sm:text-3xl md:text-4xl lg:text-[2.65rem] xl:text-[2.85rem]"
+              style={{ color: "#1f1f1f" }}
+            >
+              Built on trust, precision and ownership.
+            </h2>
+            <p
+              id="social-proof-description"
+              className="mt-5 max-w-2xl text-[15px] sm:text-[16px] lg:text-[17px] leading-[1.65] text-[#3d3d3d] font-normal"
+              style={{ color: "#3d3d3d" }}
+            >
+              Every system we engineer fits your existing stack, speaks your customers&apos; languages, protects your data, and remains fully yours.
+            </p>
+          </div>
 
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
-            {/* Left Column: Pill, Heading, Description, Link, and Rating */}
-            <div className="lg:col-span-5 flex flex-col justify-between h-full">
-              <div>
-
-
-                {/* Main Headline */}
-                <h2
-                  id="social-proof-heading"
-                  className="mt-5 text-3xl font-normal leading-[1.18] tracking-tight text-white sm:text-4xl lg:text-[2.75rem] drop-shadow-sm"
+          {/* 4 Cards with Balanced Pastel Tones, 7-Circle Seed of Life, and Original Zinfell Content */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
+            {CAPABILITY_CARDS.map((card) => (
+              <div key={card.id} className="flex flex-col">
+                {/* Top Rounded Visual Box with 7-Circle Seed of Life & Glowing White Icon */}
+                <div
+                  className="relative w-full aspect-square rounded-2xl sm:rounded-[26px] overflow-hidden flex items-center justify-center bg-white shadow-[0_6px_25px_-10px_rgba(0,0,0,0.08)] border border-black/[0.06]"
                 >
-                  Technology built for businesses ready to grow.
-                </h2>
+                  {/* Background Gradient with Reduced Opacity */}
+                  <div
+                    className="absolute inset-0 opacity-[0.62]"
+                    style={{ background: card.gradient }}
+                  />
 
-                {/* Description */}
-                <p className="mt-4 max-w-lg text-[14px] font-normal leading-[1.6] text-white/90 sm:text-[14.5px] lg:text-[15.5px]">
-                  We work with businesses across industries to design, build, and improve the digital
-                  systems they depend on.
-                </p>
+                  {/* Tactile film grain texture overlay with larger grain size */}
+                  <div
+                    className="absolute inset-0 pointer-events-none opacity-70 mix-blend-overlay z-[1]"
+                    style={{
+                      backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.58' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
+                      backgroundSize: "160px 160px",
+                    }}
+                  />
 
-                {/* Action Link */}
-                <div className="mt-6">
-                  <Link
-                    href="#solutions"
-                    className="inline-flex items-center gap-1.5 text-sm sm:text-base font-medium text-white"
-                  >
-                    <span>Explore our solutions</span>
-                    <ArrowUpRight className="h-4 w-4" />
-                  </Link>
-                </div>
-              </div>
+                  {/* CTA section signature wavy contour lines & coordinate crosshairs */}
+                  <CtaTopographicCardLines />
 
-              {/* Bottom Trust Subtext + Rating */}
-              <div className="mt-12 lg:mt-20 pt-8 border-t border-white/60">
-                <p className="text-xs sm:text-[13px] leading-relaxed text-white/80 max-w-sm">
-                  All in real time, build scalable digital solutions, automate workflows, and accelerate growth.
-                </p>
-                <div className="mt-3.5 flex flex-wrap items-center gap-2.5 sm:gap-3">
-                  {/* 5 Green Trustpilot Star Tiles */}
-                  <div className="flex items-center gap-1" aria-label="5 out of 5 stars on Trustpilot">
-                    {[...Array(5)].map((_, i) => (
-                      <span
-                        key={i}
-                        className="inline-flex h-5 w-5 sm:h-5.5 sm:w-5.5 items-center justify-center rounded-[2px] bg-[#00b67a]"
-                      >
-                        <svg
-                          viewBox="0 0 20 20"
-                          fill="white"
-                          className="h-3 w-3 sm:h-3.5 sm:w-3.5"
-                          aria-hidden="true"
-                        >
-                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                        </svg>
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Trustpilot Brand & Score */}
-                  <div className="flex items-center gap-1.5 text-xs sm:text-[13px] text-white">
-                    <span className="font-semibold text-white">4.9 / 5</span>
-                    <span className="text-white/60">on</span>
-                    <span className="inline-flex items-center gap-1 font-semibold text-white">
-                      <svg
-                        viewBox="0 0 24 24"
-                        className="h-3.5 w-3.5 fill-[#00b67a]"
-                        aria-hidden="true"
-                      >
-                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                      </svg>
-                      Trustpilot
-                    </span>
+                  {/* Center Floating White Icon */}
+                  <div className="relative z-10 flex items-center justify-center">
+                    {card.icon}
                   </div>
                 </div>
-              </div>
-            </div>
 
-            {/* Right Column: 3 Cards matching the reference layout */}
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-              {/* Card 1: Top full-width card (2+ Countries Served) */}
-              <div className="sm:col-span-2 rounded-3xl border border-white/60 bg-transparent p-6 sm:p-7">
-                <div>
-                  <div className="text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-white">
-                    2+
-                  </div>
-                  <div className="mt-1 text-sm sm:text-base font-medium text-white">
-                    Countries Served
-                  </div>
+                {/* Bottom Content: Original Zinfell Content Preserved */}
+                <div className="mt-5 text-left">
+                  <h3 className="text-[17px] sm:text-[18px] font-semibold text-[#18181b] tracking-tight leading-snug">
+                    {card.title}
+                  </h3>
+                  <p className="mt-2 text-[13.5px] sm:text-[14px] text-[#52525b] leading-relaxed font-normal">
+                    {card.description}
+                  </p>
                 </div>
-                <p className="mt-3 text-xs sm:text-sm text-white/80 leading-relaxed max-w-md">
-                  Delivering high-velocity digital solutions for businesses across India, the UAE and international markets.
-                </p>
               </div>
-
-              {/* Card 2: Bottom-left card (10+ Projects Completed) */}
-              <div className="rounded-3xl border border-white/60 bg-transparent p-6 sm:p-7 flex flex-col justify-between">
-                <div>
-                  <div className="text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-white">
-                    10+
-                  </div>
-                  <div className="mt-1 text-sm sm:text-base font-medium text-white">
-                    Projects Completed
-                  </div>
-                </div>
-                <p className="mt-4 text-xs sm:text-sm text-white/80 leading-relaxed">
-                  Websites, scalable web applications, AI systems, and automated workflows delivered to production.
-                </p>
-              </div>
-
-              {/* Card 3: Bottom-right card (100% Digital Craftsmanship) */}
-              <div className="rounded-3xl border border-white/60 bg-transparent p-6 sm:p-7 flex flex-col justify-between">
-                <div>
-                  <div className="text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-white">
-                    100%
-                  </div>
-                  <div className="mt-1 text-sm sm:text-base font-medium text-white">
-                    Digital Craftsmanship
-                  </div>
-                </div>
-                <p className="mt-4 text-xs sm:text-sm text-white/80 leading-relaxed">
-                  End-to-end design, modern engineering architectures, and cloud deployments built for reliability.
-                </p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>
 
-      {/* 2. Clients Strip - Light theme matching reference design (#FDFCFC) */}
-      <div className="w-full bg-[#FDFCFC] pt-10 pb-12 sm:pt-12 sm:pb-14 text-black">
-        {/* Header: Title on left, 'Read all stories' on right (Stacked in two rows on mobile) */}
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 mb-4 sm:mb-5">
+      {/* 2. Clients Strip */}
+      <div className="w-full bg-[#FDFCFC] pt-6 pb-12 sm:pt-8 sm:pb-14 text-black">
+        <div className="mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-14 xl:px-16 mb-4 sm:mb-5">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-4">
             <h3
               id="trusted-clients-heading"
               className="text-xs sm:text-[13px] font-normal tracking-tight text-black/75"
             >
-              Trusted by leading businesses and companies
+              Trusted by growing businesses and service teams
             </h3>
             <Link
-              href="#testimonials"
+              href="#workflows"
               className="w-fit inline-flex items-center justify-center rounded-full border border-black/15 bg-white px-3.5 sm:px-4 py-1 sm:py-1.5 text-xs font-normal text-black shadow-2xs hover:border-black/30 transition-colors"
               style={{ color: "#000000" }}
             >
-              <span style={{ color: "#000000", WebkitTextFillColor: "#000000" }}>Read all stories</span>
+              <span style={{ color: "#000000", WebkitTextFillColor: "#000000" }}>See Live Workflows</span>
             </Link>
           </div>
         </div>
 
-        {/* Framed Section with continuous horizontal lines and corner circle dots */}
+        {/* Framed Section */}
         <div className="relative w-full border-y border-black/10">
-          <div className="relative mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-            {/* Left & Right vertical bounding borders with 4 corner circle dots */}
+          <div className="relative mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-14 xl:px-16">
             <div className="relative border-x border-black/10 py-10 sm:py-12 lg:py-14">
-              {/* Top-Left Circle Dot */}
-              <span
-                className="absolute -top-[3px] -left-[3px] h-1.5 w-1.5 rounded-full bg-black pointer-events-none select-none"
-                aria-hidden="true"
-              />
-              {/* Top-Right Circle Dot */}
-              <span
-                className="absolute -top-[3px] -right-[3px] h-1.5 w-1.5 rounded-full bg-black pointer-events-none select-none"
-                aria-hidden="true"
-              />
-              {/* Bottom-Left Circle Dot */}
-              <span
-                className="absolute -bottom-[3px] -left-[3px] h-1.5 w-1.5 rounded-full bg-black pointer-events-none select-none"
-                aria-hidden="true"
-              />
-              {/* Bottom-Right Circle Dot */}
-              <span
-                className="absolute -bottom-[3px] -right-[3px] h-1.5 w-1.5 rounded-full bg-black pointer-events-none select-none"
-                aria-hidden="true"
-              />
+              <span className="absolute -top-[3px] -left-[3px] h-1.5 w-1.5 rounded-full bg-black pointer-events-none select-none" aria-hidden="true" />
+              <span className="absolute -top-[3px] -right-[3px] h-1.5 w-1.5 rounded-full bg-black pointer-events-none select-none" aria-hidden="true" />
+              <span className="absolute -bottom-[3px] -left-[3px] h-1.5 w-1.5 rounded-full bg-black pointer-events-none select-none" aria-hidden="true" />
+              <span className="absolute -bottom-[3px] -right-[3px] h-1.5 w-1.5 rounded-full bg-black pointer-events-none select-none" aria-hidden="true" />
 
-              {/* Client Logos Centered with Links and Hover Color Reveal */}
               <div className="flex flex-wrap items-center justify-center gap-10 sm:gap-14 lg:gap-20 xl:gap-24 px-6">
                 {/* 1. Al Zahraa Boutique */}
                 <a
-                  href="https://alzahraaboutique.ae/"
+                  href="https://alzahraaboutique.com/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center justify-center cursor-pointer"
+                  className="group inline-flex items-center justify-center cursor-pointer opacity-70 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300"
                   aria-label="Visit Al Zahraa Boutique website"
                 >
                   <Image
-                    src="/al-zahraa-logo.png"
+                    src="/client-al-zahraa.png"
                     alt="Al Zahraa Boutique"
                     width={1024}
                     height={341}
-                    className="max-h-12 sm:max-h-14 lg:max-h-16 w-auto object-contain brightness-0 opacity-60 group-hover:brightness-100 group-hover:opacity-100 transition-all duration-300 ease-out"
+                    className="max-h-12 sm:max-h-14 lg:max-h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
                   />
                 </a>
 
@@ -242,7 +309,7 @@ export default function SocialProof() {
                   href="https://www.profilecorporation.ae/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center justify-center cursor-pointer"
+                  className="group inline-flex items-center justify-center cursor-pointer opacity-70 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300"
                   aria-label="Visit Profile Corporation website"
                 >
                   <Image
@@ -250,7 +317,7 @@ export default function SocialProof() {
                     alt="Profile Corporation Wholesale LLC"
                     width={976}
                     height={451}
-                    className="max-h-10 sm:max-h-12 lg:max-h-14 w-auto object-contain brightness-0 opacity-60 group-hover:brightness-100 group-hover:opacity-100 transition-all duration-300 ease-out"
+                    className="max-h-10 sm:max-h-12 lg:max-h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
                   />
                 </a>
 
@@ -259,7 +326,7 @@ export default function SocialProof() {
                   href="https://zeviodesk.com/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center justify-center cursor-pointer"
+                  className="group inline-flex items-center justify-center cursor-pointer opacity-70 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300"
                   aria-label="Visit ZevioDesk website"
                 >
                   <Image
@@ -267,7 +334,7 @@ export default function SocialProof() {
                     alt="ZevioDesk"
                     width={1024}
                     height={341}
-                    className="max-h-8 sm:max-h-9 lg:max-h-11 w-auto object-contain brightness-0 opacity-60 group-hover:brightness-100 group-hover:opacity-100 transition-all duration-300 ease-out"
+                    className="max-h-8 sm:max-h-9 lg:max-h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
                   />
                 </a>
 
@@ -276,7 +343,7 @@ export default function SocialProof() {
                   href="https://www.instagram.com/beyondreamstalentconnectpvt/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center justify-center cursor-pointer"
+                  className="group inline-flex items-center justify-center cursor-pointer opacity-70 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300"
                   aria-label="Visit Beyond Dreams Talent Connect Instagram"
                 >
                   <Image
@@ -284,7 +351,7 @@ export default function SocialProof() {
                     alt="Beyond Dreams Talent Connect Pvt Ltd"
                     width={1024}
                     height={776}
-                    className="max-h-14 sm:max-h-16 lg:max-h-20 w-auto object-contain brightness-0 opacity-60 group-hover:brightness-100 group-hover:opacity-100 transition-all duration-300 ease-out"
+                    className="max-h-14 sm:max-h-16 lg:max-h-20 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
                   />
                 </a>
               </div>

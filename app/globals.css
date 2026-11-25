@@ -12,6 +12,8 @@
 }
 
 @theme {
+  --font-sans: var(--font-sans), 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  --font-serif: var(--font-serif), 'PT Serif', Georgia, Cambria, 'Times New Roman', Times, serif;
   --color-teal-primary: #09475B;
   --color-teal-dark: #063746;
   --color-cyan-accent: #3CB8C0;
@@ -31,8 +33,15 @@ html {
 body {
   background-color: #FDFCFC;
   color: #000000;
-  font-family: var(--font-sans), 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  font-family: var(--font-sans), 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
   overflow-x: clip;
+}
+
+h1, h2, h3, h4, h5, h6, .font-serif, .heading-serif {
+  font-family: var(--font-serif), 'PT Serif', Georgia, Cambria, 'Times New Roman', Times, serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 a {
@@ -182,6 +191,22 @@ a {
   display: flex;
   width: max-content;
   animation: marquee-right 52s linear infinite !important;
+}
+
+/* Slow anti-clockwise rotation for decorative starburst shapes */
+@keyframes spin-anticlockwise {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(-360deg);
+  }
+}
+
+.animate-spin-anticlockwise-slow {
+  animation: spin-anticlockwise 200s linear infinite !important;
+  transform-origin: 50% 50% !important;
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {

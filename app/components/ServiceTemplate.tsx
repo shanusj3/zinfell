@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import FinalCta from "./FinalCta";
+import SectionEyebrow from "./SectionEyebrow";
 import { ArrowRight, Plus } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -949,7 +950,7 @@ function getServiceApproach(eyebrow: string): ServiceApproachData {
             { title: "Backend & API Synchronization", desc: "Mapping cloud database endpoints, auth, and offline storage" },
           ],
           footerStatus: "App Blueprint: Approved",
-          footerNext: "Ready for UI/UX →",
+          footerNext: "Ready for UI/UX",
         },
         step2: {
           title: "02. Mobile UI/UX Design",
@@ -1007,7 +1008,7 @@ function getServiceApproach(eyebrow: string): ServiceApproachData {
             { title: "Competitor Analysis & Benchmarking", desc: "Identifying industry best practices and competitive design edges" },
           ],
           footerStatus: "Research Synthesis: Complete",
-          footerNext: "Ready for Wireframes →",
+          footerNext: "Ready for Wireframes",
         },
         step2: {
           title: "02. Wireframing & Prototyping",
@@ -1065,7 +1066,7 @@ function getServiceApproach(eyebrow: string): ServiceApproachData {
             { title: "Model Selection (Fast vs. Reasoning)", desc: "Balancing intelligence, latency, and monthly API cost efficiency" },
           ],
           footerStatus: "AI Architecture: Validated",
-          footerNext: "Ready for Pipeline Build →",
+          footerNext: "Ready for Pipeline Build",
         },
         step2: {
           title: "02. Knowledge Architecture & RAG",
@@ -1123,7 +1124,7 @@ function getServiceApproach(eyebrow: string): ServiceApproachData {
             { title: "Automation Blueprint & Error Rules", desc: "Planning fallback paths so no message or order is ever dropped" },
           ],
           footerStatus: "Workflow Map: Approved",
-          footerNext: "Ready to Connect →",
+          footerNext: "Ready to Connect",
         },
         step2: {
           title: "02. Workflow Architecture & Nodes",
@@ -1181,7 +1182,7 @@ function getServiceApproach(eyebrow: string): ServiceApproachData {
             { title: "Security, Backups & Disaster Plan", desc: "Configuring automated snapshots and firewall isolation rules" },
           ],
           footerStatus: "Cloud Blueprint: Verified",
-          footerNext: "Ready for Provisioning →",
+          footerNext: "Ready for Provisioning",
         },
         step2: {
           title: "02. Containerization & Edge Routing",
@@ -1239,7 +1240,7 @@ function getServiceApproach(eyebrow: string): ServiceApproachData {
             { title: "Core MVP Feature Prioritization", desc: "Focusing on the highest-impact features needed to acquire initial users" },
           ],
           footerStatus: "Architecture: Validated",
-          footerNext: "Ready for Build →",
+          footerNext: "Ready for Build",
         },
         step2: {
           title: "02. Multi-Tenant Dashboard & Workspaces",
@@ -1297,7 +1298,7 @@ function getServiceApproach(eyebrow: string): ServiceApproachData {
             { title: "Content Gap & Competitor Analysis", desc: "Identifying ranking opportunities where competitors are weak" },
           ],
           footerStatus: "SEO Strategy: Approved",
-          footerNext: "Ready to Optimize →",
+          footerNext: "Ready to Optimize",
         },
         step2: {
           title: "02. Search Engine Appearance & Snippets",
@@ -1355,7 +1356,7 @@ function getServiceApproach(eyebrow: string): ServiceApproachData {
             { title: "Unit Economics & CPA Benchmarks", desc: "Setting clear customer acquisition cost targets before spending" },
           ],
           footerStatus: "Marketing Plan: Approved",
-          footerNext: "Ready for Launch →",
+          footerNext: "Ready for Launch",
         },
         step2: {
           title: "02. Multi-Channel Conversion Funnel",
@@ -1413,7 +1414,7 @@ function getServiceApproach(eyebrow: string): ServiceApproachData {
             { title: "Scope, Milestones & Timeline", desc: "Transparent timeline with defined deliverables and review stages" },
           ],
           footerStatus: "Strategy Plan: Complete",
-          footerNext: "Ready for Design →",
+          footerNext: "Ready for Design",
         },
         step2: {
           title: "02. Design",
@@ -1559,9 +1560,9 @@ export default function ServiceTemplate({
             {/* Left Column: Heading with optional eyebrow */}
             <div className="lg:col-span-7">
               {eyebrow && (
-                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+                <SectionEyebrow align="start">
                   {eyebrow}
-                </p>
+                </SectionEyebrow>
               )}
               <h1
                 id="hero-heading"
@@ -1842,7 +1843,24 @@ export default function ServiceTemplate({
 
                   <div className="mt-5 pt-3.5 border-t border-neutral-200/70 flex flex-wrap items-center justify-between text-xs text-black/60">
                     <span className="font-medium text-black">{approach.step1.footerStatus}</span>
-                    <span className="text-[11px] text-neutral-400">{approach.step1.footerNext}</span>
+                    <span className="text-[11px] text-neutral-400 inline-flex items-center gap-1">
+                      <span>{approach.step1.footerNext}</span>
+                      <svg
+                        className="w-3 h-3 text-neutral-400"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M3 8H13M13 8L9 4M13 8L9 12"
+                          stroke="currentColor"
+                          strokeWidth="1.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </span>
                   </div>
                 </div>
               </div>

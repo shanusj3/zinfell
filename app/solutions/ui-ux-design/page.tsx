@@ -177,7 +177,24 @@ export default function UiUxDesignPage() {
                   {/* Properties Inspector Footer */}
                   <div className="mt-4 pt-3 border-t border-neutral-200/70 flex items-center justify-between text-[11px] text-neutral-500 font-mono">
                     <span>Component: Auto-Layout</span>
-                    <span className="text-black font-semibold">Ready for Dev →</span>
+                    <span className="text-black font-semibold inline-flex items-center gap-1">
+                      <span>Ready for Dev</span>
+                      <svg
+                        className="w-3 h-3 text-black"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M3 8H13M13 8L9 4M13 8L9 12"
+                          stroke="currentColor"
+                          strokeWidth="1.75"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </span>
                   </div>
                 </div>
               </div>

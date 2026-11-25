@@ -4,7 +4,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://zinfell.com";
   const now = new Date();
 
-  // Only valid, active 200 OK standalone pages that exist on the website
   const routes = [
     "",
     "/solutions",

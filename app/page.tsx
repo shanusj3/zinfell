@@ -1,11 +1,17 @@
+import type { Metadata } from "next";
 import Hero from "./components/Hero";
 import SocialProof from "./components/SocialProof";
 import Services from "./components/Services";
 import AiAutomation from "./components/AiAutomation";
 import WhyZinfell from "./components/WhyZinfell";
-import Testimonials from "./components/Testimonials";
 import Faq from "./components/Faq";
 import FinalCta from "./components/FinalCta";
+import { homeContent } from "@/data/siteContent";
+
+export const metadata: Metadata = {
+  title: homeContent.metadata.title,
+  description: homeContent.metadata.description,
+};
 
 export default function Home() {
   return (
@@ -15,8 +21,12 @@ export default function Home() {
       <Services />
       <AiAutomation />
       <WhyZinfell />
-      <Testimonials />
-      <FinalCta />
+      <FinalCta
+        title={homeContent.ctaBanner.headline}
+        description={homeContent.ctaBanner.subheadline}
+        buttonText={homeContent.ctaBanner.primaryCta.label}
+        buttonHref={homeContent.ctaBanner.primaryCta.href}
+      />
       <Faq />
     </>
   );

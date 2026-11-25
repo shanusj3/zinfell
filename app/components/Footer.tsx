@@ -2,22 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Mail } from "lucide-react";
-
-const PRODUCTS = [
-  {
-    name: "Zeviodesk",
-    href: "https://zeviodesk.com/",
-    description: "Repair Business Management Platform",
-  },
-];
-
-const COMPANY = [
-  { label: "Solutions", href: "/solutions" },
-  { label: "About", href: "/about" },
-  { label: "Our Process", href: "/process" },
-  { label: "Contact", href: "/contact" },
-];
+import { globalContent } from "@/data/siteContent";
 
 const SOCIAL_LINKS = [
   {
@@ -61,6 +46,8 @@ const SOCIAL_LINKS = [
 ];
 
 export default function Footer() {
+  const { footer } = globalContent;
+
   return (
     <footer
       id="footer"
@@ -68,7 +55,7 @@ export default function Footer() {
       aria-label="Footer"
     >
       {/* Main Footer Content */}
-      <div className="mx-auto max-w-[1280px] px-4 pt-16 sm:pt-20 lg:pt-24 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1280px] pt-16 sm:pt-20 lg:pt-24 px-6 sm:px-10 lg:px-14 xl:px-16">
         <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-12 lg:gap-8">
           {/* Column 1: Brand Info */}
           <div className="space-y-4 sm:col-span-2 md:col-span-4 lg:col-span-5 lg:pr-8">
@@ -87,12 +74,8 @@ export default function Footer() {
               />
             </Link>
 
-            <p className="text-sm font-normal text-black">
-              Digital solutions for businesses ready to grow.
-            </p>
-
-            <p className="max-w-sm text-xs sm:text-[13px] leading-relaxed text-black/60 font-normal">
-              We build digital products, intelligent systems, and technology solutions that help businesses work smarter and grow faster.
+            <p className="text-sm font-normal text-black leading-snug">
+              {footer.tagline}
             </p>
 
             {/* Connect / Social Icons */}
@@ -117,78 +100,70 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Column 2: Products */}
-          <div className="space-y-4 lg:col-span-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-              PRODUCTS
-            </p>
-            <ul className="space-y-4 text-xs sm:text-[13px]">
-              {PRODUCTS.map((item) => (
-                <li key={item.name} className="group">
-                  <Link
-                    href={item.href}
-                    target={item.href.startsWith("http") ? "_blank" : undefined}
-                    rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                    className="font-medium text-black transition-colors hover:text-slate-700"
-                  >
-                    {item.name}
-                  </Link>
-                  {item.description && (
-                    <p className="mt-1 text-xs leading-relaxed text-black/55 font-normal">
-                      {item.description}
-                    </p>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
+          {/* Columns 2, 3, 4: Dynamic Columns from globalContent */}
+          {footer.columns.map((col) => (
+            <div key={col.title} className="space-y-4 lg:col-span-2">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+                {col.title.toUpperCase()}
+              </p>
+              <ul className="space-y-2.5 text-xs sm:text-[13px]">
+                {col.links.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      className="text-black/70 font-normal transition-colors duration-200 hover:text-black"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
 
-          {/* Column 4: Company */}
-          <div className="space-y-4 lg:col-span-2">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-              COMPANY
-            </p>
-            <ul className="space-y-2.5 text-xs sm:text-[13px]">
-              {COMPANY.map((item) => (
-                <li key={item.label}>
-                  <Link
-                    href={item.href}
-                    className="text-black/70 font-normal transition-colors duration-200 hover:text-black"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Column 5: Contact */}
-          <div className="space-y-4 sm:col-span-2 md:col-span-4 lg:col-span-2">
+          {/* Column 5: Contact Direct */}
+          <div className="space-y-4 sm:col-span-2 md:col-span-4 lg:col-span-3">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
               CONTACT
             </p>
-            <div className="space-y-3.5 text-xs sm:text-[13px]">
+            <div className="space-y-3 text-xs sm:text-[13px]">
               <a
-                href="mailto:support@zinfell.com"
+                href={`mailto:${footer.email}`}
                 className="group inline-flex items-center gap-2 font-normal text-black transition-colors hover:text-slate-700"
               >
-                <Mail className="h-4 w-4 text-black/70 transition-transform group-hover:scale-110" />
-                <span>support@zinfell.com</span>
+                <svg viewBox="0 0 16 16" fill="currentColor" className="h-4 w-4 text-black/70 transition-transform group-hover:scale-110" aria-hidden="true">
+                  <path d="M1.5 3C0.671573 3 0 3.67157 0 4.5V11.5C0 12.3284 0.671573 13 1.5 13H14.5C15.3284 13 16 12.3284 16 11.5V4.5C16 3.67157 15.3284 3 14.5 3H1.5ZM1.5 4.5H14.5L8 8.875L1.5 4.5ZM1.5 5.95L7.47 9.96C7.79 10.17 8.21 10.17 8.53 9.96L14.5 5.95V11.5H1.5V5.95Z" />
+                </svg>
+                <span>{footer.email}</span>
               </a>
+
+              <p className="text-xs leading-relaxed text-black/65 font-normal">
+                {footer.availability}
+              </p>
 
               <div>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center text-xs font-medium text-black transition-colors hover:text-slate-700"
-                  style={{ color: "#000000" }}
+                  className="group inline-flex items-center gap-1.5 text-xs font-medium text-black transition-colors hover:text-slate-700 underline underline-offset-2"
                 >
-                  <span style={{ color: "#000000", WebkitTextFillColor: "#000000" }}>Start a Project</span>
+                  <span>Start a Conversation</span>
+                  <svg
+                    className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 8H13M13 8L9 4M13 8L9 12"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
                 </Link>
               </div>
-
-              <p className="text-xs leading-relaxed text-black/55 font-normal">
-                Operating across India, UAE, and international markets.
-              </p>
             </div>
           </div>
         </div>
@@ -215,7 +190,7 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Giant Typography Brand Watermark at Bottom in Light Mode */}
+      {/* Giant Typography Brand Watermark at Bottom */}
       <div
         className="pointer-events-none relative h-[7vw] select-none overflow-hidden text-center [mask-image:linear-gradient(to_bottom,black_40%,transparent_100%)] sm:h-[8vw] lg:h-[9vw]"
         aria-hidden="true"

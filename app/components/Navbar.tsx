@@ -24,18 +24,7 @@ type NavItem = {
 
 const NAV_ITEMS: NavItem[] = [
   { id: "solutions", label: "Solutions", href: "/solutions" },
-  {
-    id: "products",
-    label: "Products",
-    href: "/products",
-    items: [
-      {
-        label: "ZevioDesk",
-        href: "https://zeviodesk.com/",
-        badge: "Live",
-      },
-    ],
-  },
+  { id: "products", label: "Products", href: "/products" },
   { id: "about", label: "About", href: "/about" },
   { id: "process", label: "Process", href: "/process" },
   { id: "contact", label: "Contact", href: "/contact" },
@@ -99,16 +88,17 @@ function NavInner({
   return (
     <>
       <nav
-        className="relative mx-auto flex h-[72px] max-w-[1280px] items-center justify-between px-4 sm:px-6 lg:px-8"
+        className="relative mx-auto flex h-[72px] max-w-[1280px] items-center justify-between px-6 sm:px-10 lg:px-14 xl:px-16"
         aria-label="Main navigation"
       >
-        {/* Left: Logo + Desktop Menu */}
-        <div className="flex items-center gap-7 lg:gap-9">
+        {/* Left: Logo */}
+        <div className="flex items-center">
           <ZinfellLogo idPrefix={idPrefix} />
+        </div>
 
-          {/* Desktop menu */}
-          <ul className="hidden items-center gap-1 lg:flex">
-            {NAV_ITEMS.filter((item) => item.id !== "contact").map((item) => {
+        {/* Center: Desktop menu (Centered on screen) */}
+        <ul className="hidden items-center gap-1 lg:flex absolute left-1/2 -translate-x-1/2">
+          {NAV_ITEMS.filter((item) => item.id !== "contact").map((item) => {
               const isOpen = openId === item.id;
               if (!item.items) {
                 return (
@@ -204,7 +194,6 @@ function NavInner({
               );
             })}
           </ul>
-        </div>
 
         {/* Right Actions */}
         <div className="hidden lg:flex items-center gap-2">
@@ -221,7 +210,7 @@ function NavInner({
             className="btn-primary rounded-full bg-black px-4.5 py-2 text-[13.5px] font-medium text-white transition-all hover:bg-slate-800 shadow-sm"
             style={{ color: "#ffffff" }}
           >
-            <span style={{ color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>Start a Project</span>
+            <span style={{ color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>Start a Conversation</span>
           </Link>
         </div>
 
@@ -311,7 +300,7 @@ function NavInner({
               className="btn-primary flex items-center justify-center gap-2 rounded-lg bg-black px-5 py-3 text-sm font-semibold text-white hover:bg-slate-800"
               style={{ color: "#ffffff" }}
             >
-              <span style={{ color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>Start a Project</span>
+              <span style={{ color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>Start a Conversation</span>
               <ArrowRight className="h-4 w-4" style={{ color: "#ffffff" }} />
             </Link>
           </div>

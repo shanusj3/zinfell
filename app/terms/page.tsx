@@ -242,7 +242,7 @@ export default function TermsOfServicePage() {
                       support@zinfell.com
                     </a>
                   </p>
-                  <p><strong className="text-black">Global Markets Served:</strong> India, UAE, and International</p>
+                  <p><strong className="text-black">Global Markets Served:</strong> Worldwide</p>
                 </div>
               </section>
             </div>

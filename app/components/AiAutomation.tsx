@@ -1,346 +1,337 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import { homeContent } from "@/data/siteContent";
+import SectionEyebrow from "./SectionEyebrow";
 
-type WorkflowHighlight = {
-  title: string;
-  text: string;
+/* Bespoke SVG Step Icons matching the clean vector aesthetic */
+function SvgInboundInquiry({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 16 16" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M2.5 3C1.67157 3 1 3.67157 1 4.5V10.5C1 11.3284 1.67157 12 2.5 12H4.5V14.5L7.5 12H13.5C14.3284 12 15 11.3284 15 10.5V4.5C15 3.67157 14.3284 3 13.5 3H2.5Z" />
+      <circle cx="5" cy="7.5" r="1" fill="white" />
+      <circle cx="8" cy="7.5" r="1" fill="white" />
+      <circle cx="11" cy="7.5" r="1" fill="white" />
+    </svg>
+  );
+}
+
+function SvgResearchQualification({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" className={className} aria-hidden="true">
+      <circle cx="6.5" cy="6.5" r="4.5" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M10 10L14.5 14.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <path d="M6.5 4.5V8.5M4.5 6.5H8.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function SvgCrmCalendar({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 16 16" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M3.5 2C2.67 2 2 2.67 2 3.5V13.5C2 14.33 2.67 15 3.5 15H12.5C13.33 15 14 14.33 14 13.5V3.5C14 2.67 13.33 2 12.5 2H11V1H9V2H7V1H5V2H3.5ZM3.5 5H12.5V13.5H3.5V5Z" />
+      <path d="M5.5 9L7.5 11L10.5 7.5" stroke="white" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    </svg>
+  );
+}
+
+function SvgUserPrompt({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 16 16" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M8 1L9.2 5.2L13.5 6.5L9.2 7.8L8 12L6.8 7.8L2.5 6.5L6.8 5.2L8 1Z" />
+      <circle cx="12.5" cy="12.5" r="1.5" />
+    </svg>
+  );
+}
+
+function SvgKnowledgeDatabase({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" className={className} aria-hidden="true">
+      <ellipse cx="8" cy="4" rx="6" ry="2" fill="currentColor" fillOpacity="0.4" />
+      <path d="M2 4V8C2 9.1 4.7 10 8 10C11.3 10 14 9.1 14 8V4" />
+      <path d="M2 8V12C2 13.1 4.7 14 8 14C11.3 14 14 13.1 14 12V8" />
+    </svg>
+  );
+}
+
+function SvgGuidedAction({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 16 16" fill="currentColor" className={className} aria-hidden="true">
+      <rect x="2" y="2" width="4" height="4" rx="1" />
+      <rect x="10" y="2" width="4" height="4" rx="1" />
+      <rect x="6" y="10" width="4" height="4" rx="1" />
+      <path d="M4 6V8H12V6M8 8V10" stroke="currentColor" strokeWidth="1.5" fill="none" />
+    </svg>
+  );
+}
+
+function SvgDocumentCapture({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 16 16" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M3 2C2.44772 2 2 2.44772 2 3V13C2 13.5523 2.44772 14 3 14H13C13.5523 14 14 13.5523 14 13V6L10 2H3Z" />
+      <path d="M5 8H11M5 10.5H9" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function SvgFastExtraction({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 16 16" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M9 1L3 9H8L7 15L13 7H8L9 1Z" />
+    </svg>
+  );
+}
+
+function SvgVerifiedValidation({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 16 16" fill="currentColor" className={className} aria-hidden="true">
+      <circle cx="8" cy="8" r="7" />
+      <path d="M5 8.2L7 10.2L11 6" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    </svg>
+  );
+}
+
+function SvgGlobalSynthesis({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" className={className} aria-hidden="true">
+      <circle cx="8" cy="8" r="6" />
+      <ellipse cx="8" cy="8" rx="2.5" ry="6" />
+      <line x1="2" y1="8" x2="14" y2="8" />
+    </svg>
+  );
+}
+
+function SvgSystemLayers({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <polygon points="8 2 14 5 8 8 2 5 8 2" fill="currentColor" fillOpacity="0.4" />
+      <path d="M2 8L8 11L14 8" />
+      <path d="M2 11L8 14L14 11" />
+    </svg>
+  );
+}
+
+function SvgExecutiveInsights({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <polyline points="14 4 9 9 6 6 2 10" />
+      <polyline points="10 4 14 4 14 8" fill="currentColor" />
+    </svg>
+  );
+}
+
+/* Reusable tactile film grain overlay matching Section 2 */
+function CategoryGrainOverlay() {
+  return (
+    <div
+      className="absolute inset-0 pointer-events-none opacity-70 mix-blend-overlay z-[1]"
+      style={{
+        backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.58' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
+        backgroundSize: "160px 160px",
+      }}
+    />
+  );
+}
+
+/* Pre-computed concentric wavy contour rings matching Final CTA section aesthetic */
+const CTA_WAVY_RINGS: string[] = (() => {
+  const cx = 320;
+  const cy = 90;
+  const radii = [68, 136, 216, 308, 412];
+
+  return radii.map((r) => {
+    const points: string[] = [];
+    const steps = 140;
+    for (let i = 0; i <= steps; i++) {
+      const angle = (i / steps) * 2 * Math.PI;
+      // 4-corner rounded squircle modulation
+      const corner = 1 + 0.08 * Math.cos(4 * angle);
+      // High-frequency acoustic ripple wave (32 oscillations)
+      const wave = Math.sin(32 * angle) * (1.6 + (r / 220) * 1.8);
+      const radius = r * corner + wave;
+      const x = (cx + radius * Math.cos(angle)).toFixed(1);
+      const y = (cy + radius * Math.sin(angle)).toFixed(1);
+      points.push(`${i === 0 ? "M" : "L"} ${x} ${y}`);
+    }
+    points.push("Z");
+    return points.join(" ");
+  });
+})();
+
+/* CTA section signature topographic line shapes anchored to the right side */
+function CtaTopographicWatermark() {
+  return (
+    <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden select-none">
+      <svg
+        viewBox="0 0 320 180"
+        preserveAspectRatio="xMaxYMid slice"
+        className="w-full h-full"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        {/* Subtle coordinate crosshair axes */}
+        <g stroke="white" strokeOpacity="0.32" strokeWidth="1" strokeDasharray="3 4">
+          <line x1="320" y1="0" x2="320" y2="180" />
+          <line x1="0" y1="90" x2="320" y2="90" />
+          <line x1="160" y1="0" x2="320" y2="90" strokeOpacity="0.18" />
+          <line x1="160" y1="180" x2="320" y2="90" strokeOpacity="0.18" />
+        </g>
+
+        {/* Concentric Wavy Ripple Shapes */}
+        <g fill="none" stroke="white" strokeWidth="1.15">
+          {CTA_WAVY_RINGS.map((d, idx) => (
+            <path
+              key={idx}
+              d={d}
+              strokeOpacity={0.44 + (idx % 2 === 0 ? 0.2 : 0.08)}
+            />
+          ))}
+        </g>
+      </svg>
+    </div>
+  );
+}
+
+
+/* Distinct, elegant pastel colorways for each architecture category card */
+const ARCHITECTURE_THEMES: Record<
+  string,
+  {
+    bg: string;
+    text: string;
+    iconColor: string;
+  }
+> = {
+  revenue: {
+    bg: "bg-[#F3EFFE]", // Soft periwinkle/lavender
+    text: "text-[#4338CA]", // Deep indigo
+    iconColor: "text-[#4F46E5]",
+  },
+  "saas-copilot": {
+    bg: "bg-[#EFF6FF]", // Soft ice blue / sky
+    text: "text-[#0284C7]", // Deep cobalt blue
+    iconColor: "text-[#0284C7]",
+  },
+  "document-finance": {
+    bg: "bg-[#F0FDF4]", // Soft sage / mint
+    text: "text-[#15803D]", // Deep forest emerald
+    iconColor: "text-[#16A34A]",
+  },
+  "decision-intelligence": {
+    bg: "bg-[#FFFBEB]", // Soft champagne amber
+    text: "text-[#B45309]", // Deep bronze amber
+    iconColor: "text-[#D97706]",
+  },
 };
 
-type WorkflowItem = {
-  id: string;
-  labelParts: string[];
-  shortLabel: string;
-  title: string;
-  shortDescription: string;
-  highlights: WorkflowHighlight[];
-  imageSrc: string;
-  bgImageSrc?: string;
-  tags: string[];
+/* Bespoke icon pairings for each architecture step */
+const ARCHITECTURE_STEP_ICONS: Record<string, React.ComponentType<{ className?: string }>[]> = {
+  revenue: [SvgInboundInquiry, SvgResearchQualification, SvgCrmCalendar],
+  "saas-copilot": [SvgUserPrompt, SvgKnowledgeDatabase, SvgGuidedAction],
+  "document-finance": [SvgDocumentCapture, SvgFastExtraction, SvgVerifiedValidation],
+  "decision-intelligence": [SvgGlobalSynthesis, SvgSystemLayers, SvgExecutiveInsights],
 };
-
-const WORKFLOW_ITEMS: WorkflowItem[] = [
-  {
-    id: "lead-ai-crm",
-    labelParts: ["Lead", "AI", "CRM"],
-    shortLabel: "Lead → AI → CRM",
-    title: "Lead → AI → CRM",
-    shortDescription: "Capture and qualify incoming leads automatically.",
-    highlights: [
-      {
-        title: "AI Scoring",
-        text: "Enriches company data and evaluates intent automatically.",
-      },
-      {
-        title: "Instant Sync",
-        text: "Syncs directly to HubSpot, Salesforce, or Notion with zero delay.",
-      },
-    ],
-    tags: ["WhatsApp", "HubSpot", "Salesforce"],
-    imageSrc: "/workflow-lead-crm-v2.png",
-    bgImageSrc: "/workflow-card-bg-1.png",
-  },
-  {
-    id: "whatsapp-ai-ticket",
-    labelParts: ["WhatsApp", "AI", "Ticket"],
-    shortLabel: "WhatsApp → AI → Ticket",
-    title: "WhatsApp → AI → Ticket",
-    shortDescription: "Turn customer conversations into structured service requests.",
-    highlights: [
-      {
-        title: "24/7 First-Response",
-        text: "Resolves frequent inquiries and collects customer details immediately.",
-      },
-      {
-        title: "Smart Routing",
-        text: "Categorizes urgency and routes to Zendesk or Slack with full context.",
-      },
-    ],
-    tags: ["WhatsApp", "Zendesk", "Slack"],
-    imageSrc: "/workflow-whatsapp-assistant.png",
-    bgImageSrc: "/workflow-card-bg-green.png",
-  },
-  {
-    id: "form-ai-database",
-    labelParts: ["Form", "AI", "Database"],
-    shortLabel: "Form → AI → Database",
-    title: "Form → AI → Database",
-    shortDescription: "Extract information and organize it automatically.",
-    highlights: [
-      {
-        title: "Intelligent OCR",
-        text: "Extracts key fields from forms, receipts, and contracts accurately.",
-      },
-      {
-        title: "Database Sync",
-        text: "Validates entries and populates Postgres, Airtable, or Google Sheets.",
-      },
-    ],
-    tags: ["PostgreSQL", "Google Sheets", "Airtable"],
-    imageSrc: "/workflow-form-database-v2.png",
-    bgImageSrc: "/workflow-card-bg-amber.png",
-  },
-  {
-    id: "order-notification-team",
-    labelParts: ["Order", "Notification", "Team"],
-    shortLabel: "Order → Notification → Team",
-    title: "Order → Notification → Team",
-    shortDescription: "Keep customers and internal teams updated without manual work.",
-    highlights: [
-      {
-        title: "Instant Alerts",
-        text: "Notifies team channels on Slack/Discord and sends WhatsApp receipts.",
-      },
-      {
-        title: "Zero Lag",
-        text: "Coordinates shipping and inventory workflows without human delay.",
-      },
-    ],
-    tags: ["Shopify", "Stripe", "Webhooks"],
-    imageSrc: "/workflow-order-team-v2.png",
-    bgImageSrc: "/workflow-card-bg-4.png",
-  },
-];
-
-// Integration Apps
-const INTEGRATIONS = [
-  { name: "OpenAI", imageSrc: "/integrations/openai.png", color: "#10A37F", letter: "AI" },
-  { name: "WhatsApp", imageSrc: "/integrations/whatsapp.png", color: "#25D366", letter: "WA" },
-  { name: "HubSpot", imageSrc: "/integrations/hubspot.png", color: "#FF7A59", letter: "HS" },
-  { name: "Shopify", imageSrc: "/integrations/shopify.png", color: "#96BF48", letter: "SH" },
-  { name: "Salesforce", imageSrc: "/integrations/salesforce.png", color: "#00A1E0", letter: "SF" },
-  { name: "Notion", imageSrc: "/integrations/notion.png", color: "#000000", letter: "NT" },
-  { name: "Google Sheets", imageSrc: "/integrations/google-sheets.png", color: "#0F9D58", letter: "GS" },
-  { name: "Zendesk", imageSrc: "/integrations/zendesk.png", color: "#03363D", letter: "ZK" },
-  { name: "ZevioDesk", color: "#3CB8C0", letter: "ZD" },
-  { name: "Slack", imageSrc: "/integrations/slack.png", color: "#4A154B", letter: "SL" },
-  { name: "PostgreSQL", imageSrc: "/integrations/postgresql.png", color: "#336791", letter: "PG" },
-  { name: "Stripe", color: "#635BFF", letter: "ST" },
-  { name: "Discord", imageSrc: "/integrations/discord.png", color: "#5865F2", letter: "DC" },
-  { name: "Airtable", imageSrc: "/integrations/airtable.png", color: "#FCB400", letter: "AT" },
-  { name: "Webhooks", imageSrc: "/integrations/webhooks.png", color: "#09475B", letter: "API" },
-  { name: "n8n", imageSrc: "/integrations/n8n.png", color: "#FF4A00", letter: "N8" },
-];
 
 export default function AiAutomation() {
+  const { architectures } = homeContent;
+
   return (
     <section
-      id="automation"
+      id="workflows"
       aria-labelledby="automation-heading"
-      className="relative isolate overflow-x-clip bg-[#FDFCFC] pt-20 lg:pt-28 pb-14 sm:pb-16 text-black"
+      className="relative isolate overflow-x-clip bg-[#FDFCFC] pt-20 lg:pt-28 pb-16 sm:pb-20 lg:pb-24 text-black"
     >
-      {/* Background subtle grid */}
-      <div className="bg-tech-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_70%_50%_at_50%_15%,black_20%,transparent_100%)] opacity-20" />
-
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        {/* Header - Heading Left, Description Right (Matching Hero Structure) */}
-        <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12 lg:gap-12">
-          {/* Left Column: Heading (All Black) */}
-          <div className="lg:col-span-7">
-            <h2
-              id="automation-heading"
-              className="text-3xl font-normal leading-[1.18] tracking-tight text-black sm:text-4xl lg:text-[2.75rem]"
-            >
-              What if your business could<br className="hidden sm:inline" /> do more automatically?
-            </h2>
-          </div>
-
-          {/* Right Column: Description aligned to bottom baseline */}
-          <div className="lg:col-span-5">
-            <p
-              id="automation-description"
-              className="max-w-lg text-[14px] leading-[1.6] text-black sm:text-[14.5px] lg:text-[15.5px]"
-            >
-              Repetitive tasks slow teams down. Manual processes create errors. Disconnected systems make simple operations complicated. Zinfell designs intelligent workflows that connect your systems, automate repetitive work, and help your team operate more efficiently.
-            </p>
-          </div>
-        </div>
-
-        {/* Action Button directly below - Hero Button Style */}
-        <div className="mt-6 sm:mt-7 flex flex-wrap items-center gap-3.5">
-          <Link
-            id="automation-cta"
-            href="/contact"
-            className="btn-primary inline-flex items-center justify-center rounded-full bg-black px-6 sm:px-7 py-3 sm:py-3.5 text-[15px] sm:text-base font-medium text-white transition-all hover:bg-slate-800 hover:shadow-lg hover:-translate-y-0.5 shadow-md cursor-pointer"
-            style={{ color: "#ffffff" }}
+      <div className="mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-14 xl:px-16">
+        {/* Header: Centered Eyebrow, Heading, Description & Action Button */}
+        <div className="mx-auto max-w-3xl flex flex-col items-center text-center mb-12 sm:mb-16">
+          <SectionEyebrow>{architectures.eyebrow}</SectionEyebrow>
+          <h2
+            id="automation-heading"
+            className="text-3xl font-normal leading-[1.2] tracking-tight text-black sm:text-4xl lg:text-[2.65rem] xl:text-[2.85rem]"
           >
-            <span style={{ color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>Automate your business</span>
-          </Link>
+            {architectures.headline}
+          </h2>
+          <p
+            id="automation-description"
+            className="mt-4 max-w-2xl text-[15px] sm:text-[16px] lg:text-[17px] leading-[1.65] text-slate-600 font-normal"
+          >
+            Autonomous multi-step workflows that coordinate actions across your CRM, databases, team channels, and customer touchpoints with millisecond speed.
+          </p>
+
+          {/* Action Button: Routed to /contact */}
+          <div className="mt-6 sm:mt-7 flex flex-wrap items-center justify-center gap-3.5">
+            <Link
+              id="automation-cta"
+              href="/contact"
+              className="btn-primary inline-flex items-center justify-center rounded-full bg-black px-6 sm:px-7 py-3 sm:py-3.5 text-[15px] sm:text-base font-medium text-white transition-all hover:bg-slate-800 hover:shadow-lg hover:-translate-y-0.5 shadow-md cursor-pointer"
+              style={{ color: "#ffffff" }}
+            >
+              <span style={{ color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
+                Book an AI Architecture Call
+              </span>
+            </Link>
+          </div>
         </div>
 
-        {/* Column Stacking Cards */}
-        <div className="mt-12 lg:mt-16 flex flex-col relative pb-0">
-          {WORKFLOW_ITEMS.map((item, idx) => (
-            <div key={item.id} className="contents">
+        {/* Stacked Horizontal Architecture Cards (Matching Uploaded Reference Design) */}
+        <div className="mt-12 lg:mt-16 flex flex-col gap-5 sm:gap-6">
+          {architectures.items.map((item) => {
+            const theme = ARCHITECTURE_THEMES[item.id] || ARCHITECTURE_THEMES.revenue;
+            const stepIcons = ARCHITECTURE_STEP_ICONS[item.id] || [SvgInboundInquiry, SvgResearchQualification, SvgVerifiedValidation];
+
+            return (
               <div
-                id={`workflow-${item.id}`}
-                style={{
-                  top: "7rem",
-                  zIndex: 10 + idx,
-                }}
-                className="sticky w-full min-h-[380px] lg:h-[400px] rounded-2xl sm:rounded-3xl lg:rounded-[28px] overflow-hidden border border-white/20 shadow-none relative"
+                key={item.id}
+                className="rounded-[24px] sm:rounded-[28px] bg-white border border-black/[0.07] p-3 sm:p-3.5 lg:p-4 shadow-none flex flex-col sm:flex-row items-stretch sm:items-center gap-4 sm:gap-6 lg:gap-7"
               >
-                {/* Card Gradient Background + Film Grain Texture */}
-                <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none select-none">
-                  <Image
-                    src={item.bgImageSrc || "/workflow-card-bg-1.png"}
-                    alt="Workflow background gradient"
-                    fill
-                    sizes="(max-width: 1280px) 100vw, 1280px"
-                    className="object-cover object-center select-none"
-                    priority={idx === 0}
-                  />
-                  {/* Film Grain Texture Overlay */}
-                  <svg
-                    className="absolute inset-0 h-full w-full opacity-65 mix-blend-overlay pointer-events-none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <filter id={`workflow-card-grain-${item.id}`}>
-                      <feTurbulence
-                        type="fractalNoise"
-                        baseFrequency="0.8"
-                        numOctaves="4"
-                        stitchTiles="stitch"
-                      />
-                      <feColorMatrix type="saturate" values="0" />
-                    </filter>
-                    <rect width="100%" height="100%" filter={`url(#workflow-card-grain-${item.id})`} />
-                  </svg>
-                </div>
-
-                <div className="grid grid-cols-1 lg:grid-cols-12 h-full items-center p-5 pt-10 sm:p-8 lg:p-10 gap-5 sm:gap-6 lg:gap-8 relative z-10">
-                  {/* Left Column: Text Information with added top margin on mobile */}
-                  <div className="lg:col-span-5 flex flex-col justify-center text-white pt-2 sm:pt-0">
-                    {/* Title - Matching Hero Heading Font Weight (font-normal) and Tracking */}
-                    <h3 className="flex flex-wrap items-center gap-x-2 text-2xl sm:text-3xl lg:text-[2.35rem] font-normal leading-[1.18] tracking-tight text-white mt-1 sm:mt-0">
-                      {item.title.split("→").map((part, pIdx, arr) => (
-                        <span key={pIdx} className="inline-flex items-center gap-1.5">
-                          <span>{part.trim()}</span>
-                          {pIdx < arr.length - 1 && (
-                            <span className="text-white font-mono font-normal">→</span>
-                          )}
-                        </span>
-                      ))}
-                    </h3>
-
-                    {/* Short Description - Matching Hero Description font size and leading */}
-                    <p className="mt-2.5 text-[14px] sm:text-[14.5px] lg:text-[15px] leading-[1.6] text-white font-normal">
-                      {item.shortDescription}
-                    </p>
-
-                    {/* Bullet Highlights - Pure white, hero-aligned font sizes */}
-                    <ul className="mt-4 space-y-2 text-[13px] sm:text-[13.5px] lg:text-[14px] leading-relaxed text-white">
-                      {item.highlights.map((h, hIdx) => (
-                        <li key={hIdx} className="flex items-start gap-2.5">
-                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-white" />
-                          <span>
-                            <strong className="font-medium text-white">{h.title}: </strong>
-                            <span className="text-white font-normal">{h.text}</span>
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {/* Right Column: Workflow Diagram Graphic (Enlarged on mobile) */}
-                  <div className="lg:col-span-7 relative h-[225px] sm:h-[280px] lg:h-full w-full flex items-center justify-center">
-                    <div className="relative w-full h-full max-h-[360px] flex items-center justify-center">
-                      <Image
-                        src={item.imageSrc}
-                        alt={item.title}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 720px"
-                        className="object-contain object-center select-none scale-[1.16] sm:scale-100 origin-center"
-                        priority={idx === 0}
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Vertical spacer between cards (20px gap) */}
-              {idx < WORKFLOW_ITEMS.length - 1 && (
-                <div className="h-[20px] shrink-0" aria-hidden="true" />
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* 500+ Integrations Section */}
-      <div className="mt-16 sm:mt-20 lg:mt-24">
-        {/* Header: Title outside the framed box (matching 'Trusted by leading businesses' style) */}
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 mb-4 sm:mb-5">
-          <h3
-            id="integrations-heading"
-            className="text-xs sm:text-[13px] font-normal tracking-tight text-black/75"
-          >
-            Connects seamlessly with your existing stack & 500+ APIs
-          </h3>
-        </div>
-
-        {/* Framed Section with continuous horizontal lines and corner circle dots (matching Clients section UI) */}
-        <div className="relative w-full border-y border-black/10">
-          <div className="relative mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-            {/* Left & Right vertical bounding borders with 4 corner circle dots */}
-            <div className="relative border-x border-black/10 py-10 sm:py-12 lg:py-14">
-              {/* Top-Left Circle Dot */}
-              <span
-                className="absolute -top-[3px] -left-[3px] h-1.5 w-1.5 rounded-full bg-black pointer-events-none select-none"
-                aria-hidden="true"
-              />
-              {/* Top-Right Circle Dot */}
-              <span
-                className="absolute -top-[3px] -right-[3px] h-1.5 w-1.5 rounded-full bg-black pointer-events-none select-none"
-                aria-hidden="true"
-              />
-              {/* Bottom-Left Circle Dot */}
-              <span
-                className="absolute -bottom-[3px] -left-[3px] h-1.5 w-1.5 rounded-full bg-black pointer-events-none select-none"
-                aria-hidden="true"
-              />
-              {/* Bottom-Right Circle Dot */}
-              <span
-                className="absolute -bottom-[3px] -right-[3px] h-1.5 w-1.5 rounded-full bg-black pointer-events-none select-none"
-                aria-hidden="true"
-              />
-
-              <div className="relative overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-                <div className="animate-marquee-left flex items-center gap-3">
-                {[...INTEGRATIONS, ...INTEGRATIONS].map((app, idx) => (
-                  <div
-                    key={`${app.name}-${idx}`}
-                    className="flex shrink-0 items-center gap-3 px-6 sm:px-8 grayscale opacity-50 select-none cursor-pointer transition-all duration-300 hover:grayscale-0 hover:opacity-100"
-                  >
-                    {app.imageSrc ? (
-                      <div className="relative h-6 w-6 sm:h-7 sm:w-7 shrink-0">
-                        <Image
-                          src={app.imageSrc}
-                          alt={app.name}
-                          width={28}
-                          height={28}
-                          className="h-full w-full object-contain"
-                        />
-                      </div>
+                {/* Left Block: Enlarged Pastel Box with Grain & CTA Topographic Line Shape */}
+                <div
+                  className={`w-full sm:w-[260px] md:w-[280px] lg:w-[300px] shrink-0 self-stretch min-h-[125px] sm:min-h-[145px] rounded-[18px] sm:rounded-[22px] p-5 sm:p-6 flex items-center relative overflow-hidden select-none border border-white/60 ${theme.bg}`}
+                >
+                  <CategoryGrainOverlay />
+                  {/* CTA section signature wavy contour lines anchored to the right side */}
+                  <CtaTopographicWatermark />
+                  <h3 className={`relative z-10 text-lg sm:text-[19px] md:text-[20px] font-medium leading-[1.25] tracking-tight ${theme.text}`}>
+                    {item.id === "decision-intelligence" ? (
+                      <>
+                        Internal Decision
+                        <br />
+                        Intelligence
+                      </>
                     ) : (
-                      <div
-                        className="flex h-6 w-6 sm:h-7 sm:w-7 shrink-0 items-center justify-center rounded-md text-[10px] font-bold text-white shadow-2xs"
-                        style={{ backgroundColor: app.color }}
-                      >
-                        {app.letter}
-                      </div>
+                      item.category
                     )}
-                    <span className="text-sm sm:text-[15px] font-medium tracking-tight text-black whitespace-nowrap">
-                      {app.name}
-                    </span>
+                  </h3>
+                </div>
+
+                {/* Right Block: Descriptive Paragraph & Oval Step Badges */}
+                <div className="flex-1 flex flex-col justify-center text-left py-2 px-1 sm:px-2">
+                  <p className="text-[14px] sm:text-[15px] lg:text-[15.5px] leading-[1.65] text-[#3d3d3d] font-normal">
+                    {item.description}
+                  </p>
+
+                  {/* Flow Step Pills (Matching Reference Oval Badges with Icons) */}
+                  <div className="mt-4 flex flex-wrap items-center gap-2 sm:gap-2.5">
+                    {item.steps.map((step, idx) => {
+                      const IconComponent = stepIcons[idx] || SvgVerifiedValidation;
+
+                      return (
+                        <div
+                          key={step}
+                          className="inline-flex items-center gap-2 rounded-full bg-[#F3F4F6] px-3.5 sm:px-4 py-1.5 sm:py-2 text-[12px] sm:text-[13px] font-medium text-[#374151]"
+                        >
+                          <IconComponent className={`h-3.5 w-3.5 shrink-0 ${theme.iconColor}`} />
+                          <span>{step}</span>
+                        </div>
+                      );
+                    })}
                   </div>
-                ))}
+                </div>
               </div>
-            </div>
-          </div>
+            );
+          })}
         </div>
-      </div>
       </div>
     </section>
   );

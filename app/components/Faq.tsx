@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus } from "lucide-react";
+import SectionEyebrow from "./SectionEyebrow";
 
 type FaqItem = {
   id: string;
@@ -15,19 +16,19 @@ const FAQ_ITEMS: FaqItem[] = [
     id: "services",
     question: "What services does Zinfell provide?",
     answer:
-      "Zinfell provides web development, mobile app development, AI development, business automation, UI/UX design, SEO, and digital marketing services.",
+      "Zinfell designs custom B2B AI agents, embedded SaaS copilots, workflow and document automation pipelines, and specialized domain AI platforms.",
   },
   {
     id: "custom-software",
     question: "Can you build completely custom software?",
     answer:
-      "Yes. We build custom software around your business requirements, workflows, users, integrations, and long-term goals.",
+      "Yes. We build custom software and AI systems around your business requirements, workflows, data foundations, integrations, and long-term goals.",
   },
   {
     id: "international-clients",
     question: "Do you work with international clients?",
     answer:
-      "Yes. Zinfell works with businesses across India, the UAE, and other international markets.",
+      "Yes. Zinfell partners with B2B organizations and SaaS product teams worldwide.",
   },
   {
     id: "add-ai",
@@ -74,13 +75,11 @@ export default function Faq() {
       aria-labelledby="faq-heading"
       className="relative isolate bg-[#FDFCFC] py-20 lg:py-28 text-black border-t border-black/10"
     >
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-14 xl:px-16">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-start">
           {/* Left Column: Heading styled matching Hero section */}
           <div className="lg:col-span-5 lg:sticky lg:top-28 self-start pt-1">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500 mb-3">
-              FAQ
-            </p>
+            <SectionEyebrow align="start">FAQ • Questions & Answers</SectionEyebrow>
             <h2
               id="faq-heading"
               className="text-3xl font-normal leading-[1.18] tracking-tight text-black sm:text-4xl lg:text-[2.75rem]"

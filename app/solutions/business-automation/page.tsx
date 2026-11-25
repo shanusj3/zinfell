@@ -17,6 +17,14 @@ import {
   Repeat
 } from "lucide-react";
 
+function FlowArrow() {
+  return (
+    <svg className="w-2.5 h-2.5 text-neutral-400 inline-block mx-1 shrink-0" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export const metadata: Metadata = {
   title: "Business Process Automation Services | Zinfell",
   description:
@@ -226,8 +234,8 @@ export default function BusinessAutomationPage() {
 
               <div className="mt-8 pt-4 border-t border-black/[0.06] space-y-2 text-[11px] text-neutral-600 font-mono">
                 <div className="flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-neutral-400" />
-                  <span>Form &rarr; CRM &rarr; WhatsApp &rarr; Slack</span>
+                  <span className="h-1.5 w-1.5 rounded-full bg-neutral-400 shrink-0" />
+                  <span className="inline-flex items-center flex-wrap">Form <FlowArrow /> CRM <FlowArrow /> WhatsApp <FlowArrow /> Slack</span>
                 </div>
               </div>
             </div>
@@ -246,8 +254,8 @@ export default function BusinessAutomationPage() {
 
               <div className="mt-8 pt-4 border-t border-black/[0.06] space-y-2 text-[11px] text-neutral-600 font-mono">
                 <div className="flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-neutral-400" />
-                  <span>Invoice PDF &rarr; OCR &rarr; ERP &rarr; Accounting</span>
+                  <span className="h-1.5 w-1.5 rounded-full bg-neutral-400 shrink-0" />
+                  <span className="inline-flex items-center flex-wrap">Invoice PDF <FlowArrow /> OCR <FlowArrow /> ERP <FlowArrow /> Accounting</span>
                 </div>
               </div>
             </div>
@@ -266,8 +274,8 @@ export default function BusinessAutomationPage() {
 
               <div className="mt-8 pt-4 border-t border-black/[0.06] space-y-2 text-[11px] text-neutral-600 font-mono">
                 <div className="flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-neutral-400" />
-                  <span>Ticket &rarr; AI Triage &rarr; Draft Reply &rarr; Specialist</span>
+                  <span className="h-1.5 w-1.5 rounded-full bg-neutral-400 shrink-0" />
+                  <span className="inline-flex items-center flex-wrap">Ticket <FlowArrow /> AI Triage <FlowArrow /> Draft Reply <FlowArrow /> Specialist</span>
                 </div>
               </div>
             </div>
