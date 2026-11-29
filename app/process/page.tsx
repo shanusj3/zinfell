@@ -3,6 +3,7 @@ import Link from "next/link";
 import { processContent } from "@/data/siteContent";
 import FinalCta from "@/app/components/FinalCta";
 import SectionEyebrow from "@/app/components/SectionEyebrow";
+import CtaButton from "@/app/components/CtaButton";
 
 export const metadata: Metadata = {
   title: processContent.metadata.title,
@@ -90,16 +91,12 @@ export default function ProcessPage() {
           </p>
 
           <div className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-3.5">
-            <Link
+            <CtaButton
               id="process-hero-cta-primary"
               href={processContent.hero.primaryCta.href}
-              className="btn-primary inline-flex items-center justify-center rounded-full bg-black px-7 sm:px-8 py-3.5 sm:py-4 text-[15px] sm:text-base font-medium text-white transition-colors hover:bg-slate-800 shadow-sm"
-              style={{ color: "#ffffff" }}
             >
-              <span style={{ color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
-                {processContent.hero.primaryCta.label}
-              </span>
-            </Link>
+              {processContent.hero.primaryCta.label}
+            </CtaButton>
           </div>
         </div>
       </section>

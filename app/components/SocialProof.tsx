@@ -34,6 +34,7 @@ function CtaTopographicCardLines() {
       <svg
         viewBox="0 0 300 300"
         className="w-full h-full"
+        preserveAspectRatio="xMidYMid slice"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
@@ -216,7 +217,7 @@ export default function SocialProof() {
               <div key={card.id} className="flex flex-col">
                 {/* Top Rounded Visual Box with 7-Circle Seed of Life & Glowing White Icon */}
                 <div
-                  className="relative w-full aspect-square rounded-2xl sm:rounded-[26px] overflow-hidden flex items-center justify-center bg-white shadow-[0_6px_25px_-10px_rgba(0,0,0,0.08)] border border-black/[0.06]"
+                  className="relative w-full aspect-[2.5/1] sm:aspect-square rounded-2xl sm:rounded-[26px] overflow-hidden flex items-center justify-center bg-white shadow-[0_6px_25px_-10px_rgba(0,0,0,0.08)] border border-black/[0.06]"
                 >
                   {/* Background Gradient with Reduced Opacity */}
                   <div
@@ -258,104 +259,86 @@ export default function SocialProof() {
       </div>
 
       {/* 2. Clients Strip */}
-      <div className="w-full bg-[#FDFCFC] pt-6 pb-12 sm:pt-8 sm:pb-14 text-black">
-        <div className="mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-14 xl:px-16 mb-4 sm:mb-5">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-4">
-            <h3
-              id="trusted-clients-heading"
-              className="text-xs sm:text-[13px] font-normal tracking-tight text-black/75"
-            >
-              Trusted by growing businesses and service teams
-            </h3>
-            <Link
-              href="#workflows"
-              className="w-fit inline-flex items-center justify-center rounded-full border border-black/15 bg-white px-3.5 sm:px-4 py-1 sm:py-1.5 text-xs font-normal text-black shadow-2xs hover:border-black/30 transition-colors"
-              style={{ color: "#000000" }}
-            >
-              <span style={{ color: "#000000", WebkitTextFillColor: "#000000" }}>See Live Workflows</span>
-            </Link>
-          </div>
+      <div className="w-full bg-[#FDFCFC] pt-6 pb-14 sm:pt-8 sm:pb-16 text-black">
+        <div className="mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-14 xl:px-16 mb-6 sm:mb-8 text-center">
+          <h3
+            id="trusted-clients-heading"
+            className="text-xs sm:text-[13px] font-normal tracking-tight text-black/60"
+          >
+            Trusted by growing businesses and service teams
+          </h3>
         </div>
 
-        {/* Framed Section */}
-        <div className="relative w-full border-y border-black/10">
-          <div className="relative mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-14 xl:px-16">
-            <div className="relative border-x border-black/10 py-10 sm:py-12 lg:py-14">
-              <span className="absolute -top-[3px] -left-[3px] h-1.5 w-1.5 rounded-full bg-black pointer-events-none select-none" aria-hidden="true" />
-              <span className="absolute -top-[3px] -right-[3px] h-1.5 w-1.5 rounded-full bg-black pointer-events-none select-none" aria-hidden="true" />
-              <span className="absolute -bottom-[3px] -left-[3px] h-1.5 w-1.5 rounded-full bg-black pointer-events-none select-none" aria-hidden="true" />
-              <span className="absolute -bottom-[3px] -right-[3px] h-1.5 w-1.5 rounded-full bg-black pointer-events-none select-none" aria-hidden="true" />
+        {/* Clean Client Logos (No borders or dots) */}
+        <div className="mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-14 xl:px-16">
+          <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-12 lg:gap-16 xl:gap-20">
+            {/* 1. Al Zahraa Boutique */}
+            <a
+              href="https://alzahraaboutique.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center justify-center cursor-pointer opacity-70 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300"
+              aria-label="Visit Al Zahraa Boutique website"
+            >
+              <Image
+                src="/client-al-zahraa.png"
+                alt="Al Zahraa Boutique"
+                width={1024}
+                height={341}
+                className="max-h-9 sm:max-h-11 lg:max-h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+              />
+            </a>
 
-              <div className="flex flex-wrap items-center justify-center gap-10 sm:gap-14 lg:gap-20 xl:gap-24 px-6">
-                {/* 1. Al Zahraa Boutique */}
-                <a
-                  href="https://alzahraaboutique.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center justify-center cursor-pointer opacity-70 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300"
-                  aria-label="Visit Al Zahraa Boutique website"
-                >
-                  <Image
-                    src="/client-al-zahraa.png"
-                    alt="Al Zahraa Boutique"
-                    width={1024}
-                    height={341}
-                    className="max-h-12 sm:max-h-14 lg:max-h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-                  />
-                </a>
+            {/* 2. Profile Corporation */}
+            <a
+              href="https://www.profilecorporation.ae/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center justify-center cursor-pointer opacity-70 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300"
+              aria-label="Visit Profile Corporation website"
+            >
+              <Image
+                src="/client-profile-corporation.png"
+                alt="Profile Corporation Wholesale LLC"
+                width={976}
+                height={451}
+                className="max-h-8 sm:max-h-9 lg:max-h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+              />
+            </a>
 
-                {/* 2. Profile Corporation */}
-                <a
-                  href="https://www.profilecorporation.ae/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center justify-center cursor-pointer opacity-70 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300"
-                  aria-label="Visit Profile Corporation website"
-                >
-                  <Image
-                    src="/client-profile-corporation.png"
-                    alt="Profile Corporation Wholesale LLC"
-                    width={976}
-                    height={451}
-                    className="max-h-10 sm:max-h-12 lg:max-h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-                  />
-                </a>
+            {/* 3. ZevioDesk */}
+            <a
+              href="https://zeviodesk.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center justify-center cursor-pointer opacity-70 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300"
+              aria-label="Visit ZevioDesk website"
+            >
+              <Image
+                src="/client-zeviodesk.png"
+                alt="ZevioDesk"
+                width={1024}
+                height={341}
+                className="max-h-7 sm:max-h-8 lg:max-h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+              />
+            </a>
 
-                {/* 3. ZevioDesk */}
-                <a
-                  href="https://zeviodesk.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center justify-center cursor-pointer opacity-70 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300"
-                  aria-label="Visit ZevioDesk website"
-                >
-                  <Image
-                    src="/client-zeviodesk.png"
-                    alt="ZevioDesk"
-                    width={1024}
-                    height={341}
-                    className="max-h-8 sm:max-h-9 lg:max-h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-                  />
-                </a>
-
-                {/* 4. Beyond Dreams */}
-                <a
-                  href="https://www.instagram.com/beyondreamstalentconnectpvt/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center justify-center cursor-pointer opacity-70 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300"
-                  aria-label="Visit Beyond Dreams Talent Connect Instagram"
-                >
-                  <Image
-                    src="/client-beyond-dreams.png"
-                    alt="Beyond Dreams Talent Connect Pvt Ltd"
-                    width={1024}
-                    height={776}
-                    className="max-h-14 sm:max-h-16 lg:max-h-20 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-                  />
-                </a>
-              </div>
-            </div>
+            {/* 4. Beyond Dreams */}
+            <a
+              href="https://www.instagram.com/beyondreamstalentconnectpvt/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center justify-center cursor-pointer opacity-70 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-300"
+              aria-label="Visit Beyond Dreams Talent Connect Instagram"
+            >
+              <Image
+                src="/client-beyond-dreams.png"
+                alt="Beyond Dreams Talent Connect Pvt Ltd"
+                width={1024}
+                height={776}
+                className="max-h-10 sm:max-h-12 lg:max-h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+              />
+            </a>
           </div>
         </div>
       </div>

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { aboutContent } from "@/data/siteContent";
 import FinalCta from "@/app/components/FinalCta";
 import SectionEyebrow from "@/app/components/SectionEyebrow";
+import CtaButton from "@/app/components/CtaButton";
 
 export const metadata: Metadata = {
   title: aboutContent.metadata.title,
@@ -129,16 +130,12 @@ export default function AboutPage() {
           </p>
 
           <div className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-3.5">
-            <Link
+            <CtaButton
               id="about-hero-cta-primary"
               href="/contact"
-              className="btn-primary inline-flex items-center justify-center rounded-full bg-black px-7 sm:px-8 py-3.5 sm:py-4 text-[15px] sm:text-base font-medium text-white transition-colors hover:bg-slate-800 shadow-sm"
-              style={{ color: "#ffffff" }}
             >
-              <span style={{ color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
-                Start a Conversation
-              </span>
-            </Link>
+              Start a Conversation
+            </CtaButton>
 
             <Link
               id="about-hero-cta-secondary"
@@ -214,16 +211,13 @@ export default function AboutPage() {
               </div>
 
               {/* Bottom Full-Width Dark Pill Button */}
-              <div className="pt-2 sm:pt-4">
-                <Link
+              <div className="pt-2 sm:pt-4 flex justify-center">
+                <CtaButton
                   href="/contact"
-                  className="w-full inline-flex items-center justify-center rounded-full bg-[#202124] py-3.5 sm:py-4 text-[14px] sm:text-[15px] font-medium text-white shadow-xs transition-colors hover:bg-black"
-                  style={{ color: "#ffffff" }}
+                  className="w-full justify-between"
                 >
-                  <span style={{ color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
-                    Start a Conversation
-                  </span>
-                </Link>
+                  Start a Conversation
+                </CtaButton>
               </div>
             </div>
           </div>

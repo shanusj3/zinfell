@@ -4,6 +4,7 @@ import Image from "next/image";
 import { solutionsContent } from "@/data/siteContent";
 import FinalCta from "@/app/components/FinalCta";
 import SectionEyebrow from "@/app/components/SectionEyebrow";
+import CtaButton from "@/app/components/CtaButton";
 
 export const metadata: Metadata = {
   title: solutionsContent.metadata.title,
@@ -102,15 +103,11 @@ export default function SolutionsPage() {
           </p>
 
           <div className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-3.5">
-            <Link
+            <CtaButton
               href={solutionsContent.hero.primaryCta.href}
-              className="btn-primary inline-flex items-center justify-center rounded-full bg-black px-7 sm:px-8 py-3.5 sm:py-4 text-[15px] sm:text-base font-medium text-white shadow-md transition-colors hover:bg-slate-800"
-              style={{ color: "#ffffff" }}
             >
-              <span style={{ color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
-                {solutionsContent.hero.primaryCta.label}
-              </span>
-            </Link>
+              {solutionsContent.hero.primaryCta.label}
+            </CtaButton>
           </div>
         </div>
 

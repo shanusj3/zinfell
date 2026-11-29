@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import FinalCta from "./FinalCta";
 import SectionEyebrow from "./SectionEyebrow";
+import CtaButton from "./CtaButton";
 import { ArrowRight, Plus } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -1588,14 +1589,12 @@ export default function ServiceTemplate({
 
           {/* Action Buttons directly below */}
           <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-3.5">
-            <Link
+            <CtaButton
               id="hero-cta-primary"
               href={primaryCta.href}
-              className="btn-primary inline-flex items-center justify-center rounded-full bg-black px-6 sm:px-7 py-3 sm:py-3.5 text-[15px] sm:text-base font-medium text-white transition-all hover:bg-slate-800 hover:shadow-lg hover:-translate-y-0.5 shadow-md"
-              style={{ color: "#ffffff" }}
             >
-              <span style={{ color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>{primaryCta.label}</span>
-            </Link>
+              {primaryCta.label}
+            </CtaButton>
 
             {secondaryCta && (
               <Link

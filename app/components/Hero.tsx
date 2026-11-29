@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { homeContent } from "@/data/siteContent";
 import SectionEyebrow from "./SectionEyebrow";
+import CtaButton from "./CtaButton";
 
 export default function Hero() {
   const { hero } = homeContent;
@@ -29,35 +30,20 @@ export default function Hero() {
         {/* Description */}
         <p
           id="hero-description"
-          className="mt-6 max-w-2xl text-[15px] sm:text-[16px] lg:text-[17px] leading-[1.65] text-[#3d3d3d] font-normal"
+          className="mt-6 max-w-2xl sm:whitespace-pre-line text-[15px] sm:text-[16px] lg:text-[17px] leading-[1.65] text-[#3d3d3d] font-normal"
           style={{ color: "#3d3d3d" }}
         >
           {hero.subheadline}
         </p>
 
-        {/* Action Buttons Centered */}
-        <div className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-3.5">
-          <Link
-            id="hero-cta-audit"
-            href={hero.primaryCta.href}
-            className="btn-primary inline-flex items-center justify-center rounded-full bg-black px-7 sm:px-8 py-3.5 sm:py-4 text-[15px] sm:text-base font-medium text-white transition-colors hover:bg-slate-800 shadow-sm"
-            style={{ color: "#ffffff" }}
+        {/* Action Button Centered */}
+        <div className="mt-8 sm:mt-10 flex items-center justify-center">
+          <CtaButton
+            id="hero-cta-connect"
+            href={hero?.primaryCta?.href || "/contact"}
           >
-            <span style={{ color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
-              {hero.primaryCta.label}
-            </span>
-          </Link>
-
-          <Link
-            id="hero-cta-solutions"
-            href={hero.secondaryCta.href}
-            className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-7 sm:px-8 py-3.5 sm:py-4 text-[15px] sm:text-base font-medium text-black transition-colors hover:bg-slate-50 shadow-xs"
-            style={{ color: "#000000" }}
-          >
-            <span style={{ color: "#000000", WebkitTextFillColor: "#000000" }}>
-              {hero.secondaryCta.label}
-            </span>
-          </Link>
+            {hero?.primaryCta?.label || "Let's Connect"}
+          </CtaButton>
         </div>
       </div>
     </section>

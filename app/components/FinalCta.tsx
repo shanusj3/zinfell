@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { homeContent } from "@/data/siteContent";
+import SectionEyebrow from "./SectionEyebrow";
+import CtaButton from "./CtaButton";
 
 /* Pre-compute concentric wavy contour rings matching ElevenLabs audio-topographic aesthetic */
 const WAVY_RINGS: string[] = (() => {
@@ -32,6 +34,7 @@ const WAVY_RINGS: string[] = (() => {
 })();
 
 export type FinalCtaProps = {
+  eyebrow?: string;
   title?: React.ReactNode;
   description?: string;
   buttonText?: string;
@@ -43,6 +46,7 @@ export type FinalCtaProps = {
 };
 
 export default function FinalCta({
+  eyebrow,
   title = "Ready to align AI with your business strengths and growth ambitions?",
   description = "Start with a focused 15-minute conversation with our engineering team. We'll explore your workflows and map out a clear, practical path to deployment.",
   buttonText = "Start a Conversation",
@@ -133,6 +137,11 @@ export default function FinalCta({
 
       {/* 4. Minimal Centered Content */}
       <div className="relative z-10 mx-auto w-full max-w-[1280px] px-6 sm:px-10 lg:px-14 xl:px-16 text-center flex flex-col items-center">
+        {/* Eyebrow Heading */}
+        {eyebrow && (
+          <SectionEyebrow variant="dark">{eyebrow}</SectionEyebrow>
+        )}
+
         {/* Main Headline */}
         <h2
           id="cta-heading"
@@ -149,14 +158,13 @@ export default function FinalCta({
 
         {/* Action Buttons: Primary Audit + Direct WhatsApp */}
         <div className="mt-8 sm:mt-9 flex flex-wrap items-center justify-center gap-3.5">
-          <Link
+          <CtaButton
             id="final-cta-start-project"
             href={buttonHref}
-            className="btn-white inline-flex items-center justify-center rounded-full bg-white px-6 sm:px-7 py-3 sm:py-3.5 text-[15px] sm:text-base font-medium text-black shadow-md"
-            style={{ color: "#000000" }}
+            variant="white"
           >
-            <span style={{ color: "#000000", WebkitTextFillColor: "#000000" }}>{buttonText}</span>
-          </Link>
+            {buttonText}
+          </CtaButton>
 
           {whatsappHref && (
             <a

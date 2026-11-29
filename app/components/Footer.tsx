@@ -66,11 +66,11 @@ export default function Footer() {
               aria-label="Zinfell home"
             >
               <Image
-                src="/zinfell-white-transparent-cropped.avif"
+                src="/zinfell-logo.svg"
                 alt="Zinfell"
-                width={80}
-                height={25}
-                className="h-[17px] sm:h-[19px] w-auto object-contain brightness-0"
+                width={100}
+                height={44}
+                className="h-[20px] sm:h-[22px] w-auto object-contain"
               />
             </Link>
 

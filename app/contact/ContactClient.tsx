@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { useForm, ValidationError } from "@formspree/react";
 import { contactContent } from "@/data/siteContent";
 import { countryCodes } from "@/data/countryCodes";
 import SectionEyebrow from "@/app/components/SectionEyebrow";
 import { Mail, Globe2, Clock, CheckCircle2, ChevronRight } from "lucide-react";
 
 export default function ContactClient() {
+  const [state, handleSubmit] = useForm("mgakbnyq");
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -17,25 +19,13 @@ export default function ContactClient() {
     goals: "",
   });
 
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmitted(true);
-    }, 600);
-  };
-
   return (
     <main className="relative min-h-screen bg-[#FDFCFC] text-black pt-32 pb-16 sm:pt-36 sm:pb-20 lg:pt-40 lg:pb-24">
       <div className="mx-auto w-full max-w-[1280px] px-6 sm:px-10 lg:px-14 xl:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 xl:gap-16 items-start">
           
-          {/* Left Column: Hero Narrative + Direct Contact Details */}
-          <div className="lg:col-span-5 space-y-8 lg:sticky lg:top-32">
+          {/* Left Column: Hero Narrative + Direct Contact Details (Order 2 on mobile, Order 1 on desktop) */}
+          <div className="order-2 lg:order-1 lg:col-span-5 space-y-8 lg:sticky lg:top-32">
             <div>
               <SectionEyebrow align="start">
                 {contactContent.hero.badge}
@@ -100,10 +90,10 @@ export default function ContactClient() {
             </div>
           </div>
 
-          {/* Right Column: Inquiry Form */}
-          <div className="lg:col-span-7">
+          {/* Right Column: Inquiry Form (Order 1 on mobile to prioritize the form, Order 2 on desktop) */}
+          <div className="order-1 lg:order-2 lg:col-span-7">
             <div className="rounded-3xl bg-white p-6 sm:p-9 lg:p-11 text-black border border-black/[0.08] shadow-[0_2px_12px_rgba(0,0,0,0.02)]">
-              {submitted ? (
+              {state.succeeded ? (
                 <div className="text-center py-12 sm:py-16 space-y-4">
                   <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-black text-white">
                     <CheckCircle2 className="h-7 w-7 text-white" />
@@ -135,6 +125,7 @@ export default function ContactClient() {
                       </label>
                       <input
                         id="firstName"
+                        name="firstName"
                         type="text"
                         required
                         placeholder="Alex"
@@ -142,6 +133,7 @@ export default function ContactClient() {
                         onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
                         className="w-full rounded-xl sm:rounded-2xl border border-black/10 bg-white px-4 py-3.5 text-sm sm:text-[15px] text-black placeholder:text-black/35 focus:border-black focus:outline-none focus:ring-1 focus:ring-black transition-colors"
                       />
+                      <ValidationError prefix="First Name" field="firstName" errors={state.errors} className="mt-1 text-xs text-red-500" />
                     </div>
 
                     <div>
@@ -153,6 +145,7 @@ export default function ContactClient() {
                       </label>
                       <input
                         id="lastName"
+                        name="lastName"
                         type="text"
                         required
                         placeholder="Reynolds"
@@ -160,6 +153,7 @@ export default function ContactClient() {
                         onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
                         className="w-full rounded-xl sm:rounded-2xl border border-black/10 bg-white px-4 py-3.5 text-sm sm:text-[15px] text-black placeholder:text-black/35 focus:border-black focus:outline-none focus:ring-1 focus:ring-black transition-colors"
                       />
+                      <ValidationError prefix="Last Name" field="lastName" errors={state.errors} className="mt-1 text-xs text-red-500" />
                     </div>
                   </div>
 
@@ -174,6 +168,7 @@ export default function ContactClient() {
                       </label>
                       <input
                         id="email"
+                        name="email"
                         type="email"
                         required
                         placeholder="alex@company.com"
@@ -181,6 +176,7 @@ export default function ContactClient() {
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         className="w-full rounded-xl sm:rounded-2xl border border-black/10 bg-white px-4 py-3.5 text-sm sm:text-[15px] text-black placeholder:text-black/35 focus:border-black focus:outline-none focus:ring-1 focus:ring-black transition-colors"
                       />
+                      <ValidationError prefix="Email" field="email" errors={state.errors} className="mt-1 text-xs text-red-500" />
                     </div>
 
                     <div>
@@ -192,6 +188,7 @@ export default function ContactClient() {
                       </label>
                       <input
                         id="company"
+                        name="company"
                         type="text"
                         required
                         placeholder="Acme Corp"
@@ -199,6 +196,7 @@ export default function ContactClient() {
                         onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                         className="w-full rounded-xl sm:rounded-2xl border border-black/10 bg-white px-4 py-3.5 text-sm sm:text-[15px] text-black placeholder:text-black/35 focus:border-black focus:outline-none focus:ring-1 focus:ring-black transition-colors"
                       />
+                      <ValidationError prefix="Company" field="company" errors={state.errors} className="mt-1 text-xs text-red-500" />
                     </div>
                   </div>
 
@@ -214,6 +212,7 @@ export default function ContactClient() {
                       <div className="relative">
                         <select
                           id="countryCode"
+                          name="countryCode"
                           value={formData.countryCode}
                           onChange={(e) => setFormData({ ...formData, countryCode: e.target.value })}
                           className="w-full appearance-none rounded-xl sm:rounded-2xl border border-black/10 bg-white px-4 py-3.5 text-sm sm:text-[15px] text-black focus:border-black focus:outline-none focus:ring-1 focus:ring-black transition-colors pr-9 cursor-pointer truncate"
@@ -245,6 +244,7 @@ export default function ContactClient() {
                       </label>
                       <input
                         id="phone"
+                        name="phone"
                         type="tel"
                         required
                         placeholder="98765 43210"
@@ -252,19 +252,21 @@ export default function ContactClient() {
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         className="w-full rounded-xl sm:rounded-2xl border border-black/10 bg-white px-4 py-3.5 text-sm sm:text-[15px] text-black placeholder:text-black/35 focus:border-black focus:outline-none focus:ring-1 focus:ring-black transition-colors"
                       />
+                      <ValidationError prefix="Phone" field="phone" errors={state.errors} className="mt-1 text-xs text-red-500" />
                     </div>
                   </div>
 
                   {/* Row 4: Tell us about your goals or workflows (Instead of Role / Title) */}
                   <div>
                     <label
-                      htmlFor="goals"
+                      htmlFor="message"
                       className="block text-xs sm:text-[13px] font-medium text-[#2D2D2D] mb-1.5"
                     >
                       Tell us about your goals or workflows <span className="text-red-500">*</span>
                     </label>
                     <textarea
-                      id="goals"
+                      id="message"
+                      name="message"
                       rows={4}
                       required
                       placeholder="CEO, VP Product, CTO, Engineering Lead — tell us about what you want to build, current operational friction, or timeline..."
@@ -272,18 +274,19 @@ export default function ContactClient() {
                       onChange={(e) => setFormData({ ...formData, goals: e.target.value })}
                       className="w-full rounded-xl sm:rounded-2xl border border-black/10 bg-white px-4 py-3.5 text-sm sm:text-[15px] text-black placeholder:text-black/35 focus:border-black focus:outline-none focus:ring-1 focus:ring-black transition-colors resize-none"
                     />
+                    <ValidationError prefix="Message" field="message" errors={state.errors} className="mt-1 text-xs text-red-500" />
                   </div>
 
                   {/* Submit Button (Bottom Right "Submit") */}
                   <div className="flex justify-end pt-2 sm:pt-3">
                     <button
                       type="submit"
-                      disabled={isSubmitting}
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-[#18191f] hover:bg-black px-8 py-3.5 text-sm sm:text-[15px] font-medium text-white shadow-xs transition-colors disabled:opacity-50"
+                      disabled={state.submitting}
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-[#18191f] hover:bg-black px-8 py-3.5 text-sm sm:text-[15px] font-medium text-white shadow-xs transition-colors disabled:opacity-50 cursor-pointer"
                       style={{ color: "#ffffff" }}
                     >
                       <span style={{ color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
-                        {isSubmitting ? "Submitting..." : "Submit"}
+                        {state.submitting ? "Submitting..." : "Submit"}
                       </span>
                       <ChevronRight className="w-4 h-4 text-white" />
                     </button>

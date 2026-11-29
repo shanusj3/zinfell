@@ -22,6 +22,7 @@ export default function Home() {
       <AiAutomation />
       <WhyZinfell />
       <FinalCta
+        eyebrow={homeContent.ctaBanner.eyebrow}
         title={homeContent.ctaBanner.headline}
         description={homeContent.ctaBanner.subheadline}
         buttonText={homeContent.ctaBanner.primaryCta.label}
