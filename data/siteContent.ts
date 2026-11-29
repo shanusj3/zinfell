@@ -58,11 +58,11 @@ export const homeContent = {
       "Build the future of your business with a trusted AI partner. Zinfell designs custom B2B AI agents, embedded SaaS copilots, and intelligent automation systems engineered for speed, precision, and resilience.",
   },
   hero: {
-    badge: "AI Engineering & Solutions Partner • B2B & SaaS",
+    badge: "AI Engineering Partner",
     headline: "Build the Future of Your Business With a Trusted AI Partner.",
     subheadline:
-      "AI creates real advantage when it is shaped around your workflows, existing tools, and growth ambitions. From custom B2B AI agents to specialized generative platforms, we engineer intelligent systems designed for speed, precision, and long-term ownership.",
-    primaryCta: { label: "Book an AI Architecture Call", href: "/contact" },
+      "We engineer custom AI agents tailored to your workflows,\nbuilt for speed, precision, and complete ownership.",
+    primaryCta: { label: "Let's Connect", href: "/contact" },
     secondaryCta: { label: "Explore Our Solutions", href: "/solutions" },
   },
   capabilities: [
@@ -164,7 +164,7 @@ export const homeContent = {
         name: "ZevioDesk",
         tag: "Operations & Billing SaaS",
         description:
-          "Ticket management, warranty tracking, clean invoicing, and automated customer status updates built for repair and service businesses.",
+          "Ticket management, warranty tracking, and automated billing built for service businesses.",
       },
       {
         id: "audiobook-studio",
@@ -191,6 +191,7 @@ export const homeContent = {
     cta: { label: "Explore All Products", href: "/products" },
   },
   ctaBanner: {
+    eyebrow: "START YOUR PROJECT",
     headline: "Ready to align AI with your business strengths and growth ambitions?",
     subheadline:
       "Start with a focused 15-minute conversation with our engineering team. We'll explore your workflows and map out a clear, practical path to deployment.",

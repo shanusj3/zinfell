@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { homeContent } from "@/data/siteContent";
 import SectionEyebrow from "./SectionEyebrow";
+import CtaButton from "./CtaButton";
 
 export default function WhyZinfell() {
   const { products } = homeContent;
@@ -116,7 +117,7 @@ export default function WhyZinfell() {
               FLAGSHIP PRODUCT BY ZINFELL
             </SectionEyebrow>
             <h3 className="text-2xl sm:text-3xl lg:text-[2.25rem] font-normal tracking-tight text-white leading-snug">
-              ZevioDesk — Smart Operations &amp; Billing Platform for Service Centers
+              ZevioDesk — Operations &amp; Billing for Service Centers
             </h3>
             <p className="mt-4 max-w-2xl text-sm sm:text-[15px] leading-relaxed text-white/80 font-normal">
               {products.items[0].description}
@@ -125,30 +126,13 @@ export default function WhyZinfell() {
 
           {/* Bottom Area: CTA Button */}
           <div className="relative z-10 mt-8 sm:mt-10 flex flex-col items-center justify-center w-full">
-            <a
+            <CtaButton
+              variant="white"
               href="https://zeviodesk.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="relative z-10 inline-flex items-center justify-center gap-2 rounded-full bg-[#181C26]/90 px-8 py-3 text-sm font-medium text-white border border-white/20 backdrop-blur-md shadow-[0_4px_24px_rgba(0,0,0,0.35)] cursor-pointer"
-              style={{ color: "#ffffff" }}
+              external
             >
-              <span>Launch ZevioDesk</span>
-              <svg
-                className="w-3.5 h-3.5"
-                viewBox="0 0 16 16"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
-                <path
-                  d="M4 12L12 4M12 4H6M12 4V10"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </a>
+              Launch ZevioDesk
+            </CtaButton>
           </div>
         </div>
 
@@ -184,27 +168,9 @@ export default function WhyZinfell() {
 
         {/* Bottom CTA to /products */}
         <div className="mt-10 flex justify-center">
-          <Link
-            href={products.cta.href}
-            className="group inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-7 py-3 text-sm font-medium text-black shadow-xs transition-colors hover:bg-slate-50"
-          >
-            <span>{products.cta.label}</span>
-            <svg
-              className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
-              viewBox="0 0 16 16"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <path
-                d="M3 8H13M13 8L9 4M13 8L9 12"
-                stroke="currentColor"
-                strokeWidth="1.75"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </Link>
+          <CtaButton href={products.cta.href}>
+            {products.cta.label}
+          </CtaButton>
         </div>
       </div>
     </section>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { homeContent } from "@/data/siteContent";
 import SectionEyebrow from "./SectionEyebrow";
+import CtaButton from "./CtaButton";
 
 /* Bespoke SVG Step Icons matching the clean vector aesthetic */
 function SvgInboundInquiry({ className }: { className?: string }) {
@@ -261,16 +262,12 @@ export default function AiAutomation() {
 
           {/* Action Button: Routed to /contact */}
           <div className="mt-6 sm:mt-7 flex flex-wrap items-center justify-center gap-3.5">
-            <Link
+            <CtaButton
               id="automation-cta"
               href="/contact"
-              className="btn-primary inline-flex items-center justify-center rounded-full bg-black px-6 sm:px-7 py-3 sm:py-3.5 text-[15px] sm:text-base font-medium text-white transition-all hover:bg-slate-800 hover:shadow-lg hover:-translate-y-0.5 shadow-md cursor-pointer"
-              style={{ color: "#ffffff" }}
             >
-              <span style={{ color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>
-                Book an AI Architecture Call
-              </span>
-            </Link>
+              Start a Conversation
+            </CtaButton>
           </div>
         </div>
 

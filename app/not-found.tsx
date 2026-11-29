@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CtaButton from "@/app/components/CtaButton";
 
 export default function NotFound() {
   return (
@@ -17,13 +18,9 @@ export default function NotFound() {
         </p>
 
         <div className="mt-8 flex justify-center">
-          <Link
-            href="/"
-            className="btn-primary inline-flex items-center justify-center rounded-full bg-black px-7 py-3.5 text-sm sm:text-base font-medium text-white transition-all hover:bg-slate-800 shadow-md"
-            style={{ color: "#ffffff" }}
-          >
-            <span style={{ color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>Return to home</span>
-          </Link>
+          <CtaButton href="/">
+            Return to home
+          </CtaButton>
         </div>
       </div>
     </div>

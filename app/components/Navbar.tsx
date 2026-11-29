@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ChevronDown, ArrowRight } from "lucide-react";
+import CtaButton from "./CtaButton";
 
 type NavSubItem = {
   label: string;
@@ -27,7 +28,6 @@ const NAV_ITEMS: NavItem[] = [
   { id: "products", label: "Products", href: "/products" },
   { id: "about", label: "About", href: "/about" },
   { id: "process", label: "Process", href: "/process" },
-  { id: "contact", label: "Contact", href: "/contact" },
 ];
 
 function Chevron({ open }: { open: boolean }) {
@@ -49,12 +49,12 @@ export function ZinfellLogo({ idPrefix = "" }: { idPrefix?: string }) {
       aria-label="Zinfell home"
     >
       <Image
-        src="/zinfell-white-transparent-cropped.avif"
+        src="/zinfell-logo.svg"
         alt="Zinfell"
-        width={80}
-        height={25}
+        width={100}
+        height={44}
         priority
-        className="-mt-[2px] h-[17px] sm:h-[19px] w-auto object-contain brightness-0"
+        className="h-[20px] sm:h-[22px] w-auto object-contain"
       />
     </Link>
   );
@@ -98,7 +98,7 @@ function NavInner({
 
         {/* Center: Desktop menu (Centered on screen) */}
         <ul className="hidden items-center gap-1 lg:flex absolute left-1/2 -translate-x-1/2">
-          {NAV_ITEMS.filter((item) => item.id !== "contact").map((item) => {
+          {NAV_ITEMS.map((item) => {
               const isOpen = openId === item.id;
               if (!item.items) {
                 return (
@@ -197,21 +197,13 @@ function NavInner({
 
         {/* Right Actions */}
         <div className="hidden lg:flex items-center gap-2">
-          <Link
-            id={idPrefix ? `${idPrefix}-nav-contact-link` : "nav-contact-link"}
-            href="/contact"
-            className="rounded-full px-3.5 py-2 text-[13.5px] font-medium text-black transition-colors hover:bg-black/5"
-          >
-            Contact
-          </Link>
-          <Link
+          <CtaButton
             id={idPrefix ? `${idPrefix}-nav-cta-start-project` : "nav-cta-start-project"}
             href="/contact"
-            className="btn-primary rounded-full bg-black px-4.5 py-2 text-[13.5px] font-medium text-white transition-all hover:bg-slate-800 shadow-sm"
-            style={{ color: "#ffffff" }}
+            size="sm"
           >
-            <span style={{ color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>Start a Conversation</span>
-          </Link>
+            Start a Conversation
+          </CtaButton>
         </div>
 
         {/* Mobile toggle */}
@@ -294,15 +286,13 @@ function NavInner({
             })}
           </ul>
           <div className="mt-4 px-2">
-            <Link
+            <CtaButton
               href="/contact"
               onClick={() => setMobileOpen(false)}
-              className="btn-primary flex items-center justify-center gap-2 rounded-lg bg-black px-5 py-3 text-sm font-semibold text-white hover:bg-slate-800"
-              style={{ color: "#ffffff" }}
+              className="w-full justify-between"
             >
-              <span style={{ color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>Start a Conversation</span>
-              <ArrowRight className="h-4 w-4" style={{ color: "#ffffff" }} />
-            </Link>
+              Start a Conversation
+            </CtaButton>
           </div>
         </div>
       )}

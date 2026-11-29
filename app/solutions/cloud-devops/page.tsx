@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import FinalCta from "@/app/components/FinalCta";
+import CtaButton from "@/app/components/CtaButton";
 import ServiceFaqSection from "@/app/components/ServiceFaqSection";
 import { 
   Cloud, 
@@ -74,13 +75,9 @@ export default function CloudDevOpsPage() {
               </p>
 
               <div className="mt-7 flex flex-wrap items-center gap-3.5">
-                <Link
-                  href="/contact"
-                  className="btn-primary inline-flex items-center justify-center rounded-full bg-black px-7 py-3.5 text-base font-medium text-white transition-all hover:bg-slate-800 hover:shadow-lg hover:-translate-y-0.5 shadow-md"
-                  style={{ color: "#ffffff" }}
-                >
-                  <span style={{ color: "#ffffff", WebkitTextFillColor: "#ffffff" }}>Discuss Your Infrastructure</span>
-                </Link>
+                <CtaButton href="/contact">
+                  Discuss Your Infrastructure
+                </CtaButton>
                 <Link
                   href="/products"
                   className="btn-outline inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-7 py-3.5 text-base font-medium text-black transition-all hover:bg-slate-50 hover:border-slate-400 shadow-none"
