@@ -296,6 +296,12 @@ export default function AiAutomation() {
                         <br />
                         Intelligence
                       </>
+                    ) : item.id === "document-finance" ? (
+                      <>
+                        RFQ-to-Quote &amp;
+                        <br />
+                        Order Automation
+                      </>
                     ) : (
                       item.category
                     )}

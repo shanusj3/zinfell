@@ -5,6 +5,7 @@ import { solutionsContent } from "@/data/siteContent";
 import FinalCta from "@/app/components/FinalCta";
 import SectionEyebrow from "@/app/components/SectionEyebrow";
 import CtaButton from "@/app/components/CtaButton";
+import QuoteToCashShowcase from "./QuoteToCashShowcase";
 
 export const metadata: Metadata = {
   title: solutionsContent.metadata.title,
@@ -205,7 +206,27 @@ export default function SolutionsPage() {
         </div>
       </section>
 
-      {/* 3. WHO WE PARTNER WITH */}
+      {/* 3. B2B SALES & ORDER INTELLIGENCE */}
+      <section className="py-16 sm:py-20 lg:py-24 border-t border-black/5 bg-[#FDFCFC]">
+        <div className="mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-14 xl:px-16">
+          <div className="mx-auto max-w-3xl flex flex-col items-center text-center mb-10 sm:mb-12 lg:mb-14">
+            <SectionEyebrow>
+              B2B SALES &amp; ORDER INTELLIGENCE
+            </SectionEyebrow>
+            <h2 className="mt-3 text-2xl sm:text-3xl lg:text-[2.25rem] font-normal tracking-tight text-black">
+              Accelerate Quote-to-Cash With Autonomous Sales &amp; Order Assistants
+            </h2>
+            <p className="mt-3 text-[14px] sm:text-[15px] leading-relaxed text-slate-600 max-w-2xl font-normal">
+              Eliminate manual data entry, accelerate turnaround times, and automate complex quoting workflows across your ERP and sales stack.
+            </p>
+          </div>
+
+          {/* Interactive Tabbed Feature Showcase Matching Reference Screenshots */}
+          <QuoteToCashShowcase />
+        </div>
+      </section>
+
+      {/* 4. WHO WE PARTNER WITH */}
       <section className="py-16 sm:py-20 lg:py-24 bg-[#FDFCFC]">
         <div className="mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-14 xl:px-16">
           <div className="mx-auto max-w-3xl flex flex-col items-center text-center mb-12 sm:mb-14 lg:mb-16">
@@ -266,7 +287,7 @@ export default function SolutionsPage() {
         </div>
       </section>
 
-      {/* 4. FINAL CTA */}
+      {/* 5. FINAL CTA */}
       <FinalCta
         title="Ready to align AI with your business strengths and growth ambitions?"
         description="Start with a focused 15-minute conversation with our engineering team. We'll explore your workflows and map out a clear, practical path to deployment."

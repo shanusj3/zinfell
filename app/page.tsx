@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Hero from "./components/Hero";
 import SocialProof from "./components/SocialProof";
 import Services from "./components/Services";
+import RfqDemo from "./components/RfqDemo";
 import AiAutomation from "./components/AiAutomation";
 import WhyZinfell from "./components/WhyZinfell";
 import Faq from "./components/Faq";
@@ -19,6 +20,7 @@ export default function Home() {
       <Hero />
       <SocialProof />
       <Services />
+      <RfqDemo />
       <AiAutomation />
       <WhyZinfell />
       <FinalCta
