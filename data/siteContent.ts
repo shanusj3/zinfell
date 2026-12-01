@@ -139,10 +139,10 @@ export const homeContent = {
       },
       {
         id: "document-finance",
-        category: "Document & Finance Automation",
-        steps: ["Unstructured Document", "Precision Extraction", "ERP & Billing Sync"],
+        category: "RFQ-to-Quote & Order Automation",
+        steps: ["Inbound RFQ / PO", "SKU & Pricing Match", "Validated Quote & ERP Order"],
         description:
-          "Captures line items from invoices, purchase orders, and contracts cleanly—eliminating repetitive manual data entry.",
+          "Extracts line items from PDFs, spreadsheets, and messages to draft ERP-ready quotes and orders in minutes.",
       },
       {
         id: "decision-intelligence",
